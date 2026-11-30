@@ -90,8 +90,6 @@ ul { list-style: none; }
 .footer__inner,
 .explorations__inner,
 .about__inner,
-.cs-header__inner,
-.cs-body__inner,
 .password-gate__inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -302,49 +300,58 @@ ul { list-style: none; }
   border: 0.75px solid var(--color-border-img);
 }
 
-/* Case Study */
+/* Case Study — 레이아웃은 layout.css 클래스 + 레이아웃 토큰 사용 */
 
-.cs-header { padding-top: 56px; }
-
-.cs-header__inner { padding-top: 64px; padding-bottom: 48px; }
+.cs-header { padding-top: var(--cs-header-top); }
 
 .cs-header__back {
-  display: inline-block;
+  align-self: flex-start;
   color: var(--color-text-caption);
-  margin-bottom: 32px;
   transition: opacity 0.15s;
 }
 
 .cs-header__back:hover { opacity: 0.5; }
 
-.cs-header__category {
-  color: var(--color-text-caption);
-  display: block;
-  margin-bottom: 8px;
+.cs-header__category { color: var(--color-text-caption); }
+
+.cs-header__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.cs-header__desc a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s;
 }
 
-.cs-header__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+.cs-header__desc a:hover { opacity: 0.5; }
 
-.cs-cover { background: #f0f0f0; }
+.cs-cover {
+  padding-top: var(--cs-cover-top);
+  padding-bottom: var(--cs-cover-bottom);
+}
 
 .cs-cover img { width: 100%; height: auto; display: block; }
 
-.cs-body__inner { padding-top: 64px; padding-bottom: 120px; }
-
-.cs-meta {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  padding-bottom: 64px;
-  border-bottom: 1px solid var(--color-divider);
-  margin-bottom: 64px;
+.cs-meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-header);
+  padding-block: var(--space-40);
+  border-top: 0.75px solid var(--color-divider);
 }
-
-.cs-meta__item { display: flex; flex-direction: column; gap: 8px; }
 
 .cs-meta__label { color: var(--color-text-caption); }
 
-.cs-section { display: flex; flex-direction: column; gap: 24px; margin-bottom: 80px; }
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-block: var(--section-space);
+}
+
+.cs-section > * { margin: 0; }
+
+/* 제목만 있는 섹션: 아래 콘텐츠와 붙도록 하단 패딩 제거 */
+.cs-section--head { padding-bottom: 0; }
 
 .cs-img {
   width: 100%;
@@ -353,9 +360,10 @@ ul { list-style: none; }
   display: block;
 }
 
-.cs-img-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-
-.cs-meta--3col { grid-template-columns: repeat(3, 1fr); }
+.cs-caption {
+  color: var(--color-text-caption);
+  text-align: center;
+}
 
 .cs-section__subtitle { color: var(--color-tag-pink); }
 
@@ -457,8 +465,6 @@ ul { list-style: none; }
   .footer__inner,
   .explorations__inner,
   .about__inner,
-  .cs-header__inner,
-  .cs-body__inner,
   .password-gate__inner {
     padding-left: 32px;
     padding-right: 32px;
@@ -484,8 +490,6 @@ ul { list-style: none; }
   .footer__inner,
   .explorations__inner,
   .about__inner,
-  .cs-header__inner,
-  .cs-body__inner,
   .password-gate__inner {
     padding-left: 20px;
     padding-right: 20px;
@@ -536,9 +540,25 @@ ul { list-style: none; }
 
   .about__interest { display: flex; flex-direction: column; gap: 4px; }
 
+.about__resume-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s;
+}
+
+.about__resume-link:hover { opacity: 0.5; }
+
+.about__resume-arrow {
+  display: inline-block;
+  margin-left: 2px;
+  transition: transform 0.15s;
+}
+
+.about__resume-link:hover .about__resume-arrow {
+  transform: translate(2px, -2px);
+}
+
   .password-gate__inner { flex-direction: column; }
   .password-gate__field { width: 100%; }
   .password-gate__img-wrap { width: 100%; }
-  .cs-meta { grid-template-columns: repeat(2, 1fr); }
-  .cs-img-grid { grid-template-columns: 1fr; }
 }

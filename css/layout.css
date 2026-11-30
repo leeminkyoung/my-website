@@ -1,0 +1,84 @@
+/* =============================================
+   레이아웃 시스템 — Figma "Website Building 2026"
+   값은 모두 tokens.css의 레이아웃 토큰을 사용하고,
+   브레이크포인트별 값 변화도 토큰에서 처리합니다.
+
+   Desktop 1280+    : 여백 160, 본문 960
+   Tablet  800–1279 : 여백 100
+   Mobile  0–799    : 여백 20
+   ============================================= */
+
+/* Container — 페이지 폭 + 좌우 여백 */
+
+.l-container {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Stack — 세로 방향 간격 (자식의 margin은 gap으로 대체) */
+
+.l-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+.l-stack > * { margin: 0; }
+
+.l-stack--header { gap: var(--stack-gap-header); }
+.l-stack--split  { gap: var(--split-text-gap); }
+
+/* Grid — 균등 분할 열 */
+
+.l-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.l-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.l-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.l-grid--media { gap: var(--media-gap); }
+
+/* Split — 텍스트 + 이미지 2단
+   HTML 순서 = 모바일 쌓임 순서.
+   데스크톱/태블릿에서 이미지는 기본 오른쪽, --media-start면 왼쪽. */
+
+.l-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--split-gap);
+  align-items: center;
+}
+
+.l-split__media { order: 1; }
+
+.l-split--media-start .l-split__media { order: -1; }
+
+/* Split group — 2단 행 묶음 */
+
+.l-split-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--split-row-gap);
+  padding-block: var(--split-group-space);
+}
+
+/* Tablet (800–1279px) */
+
+@media (max-width: 1279px) {
+  .l-grid--3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Mobile (0–799px) */
+
+@media (max-width: 799px) {
+  .l-grid--2,
+  .l-split { grid-template-columns: minmax(0, 1fr); }
+
+  .l-split__media,
+  .l-split--media-start .l-split__media { order: 0; }
+}
