@@ -4,11 +4,16 @@
   "version": "0.0.1",
   "scripts": {
     "figma:sync": "tsx tools/sync-figma.ts",
-    "dev": "npx serve . -p 3000",
-    "build": "npm run figma:sync"
+    "dev": "npx serve . -l tcp://127.0.0.1:3000",
+    "build": "npm run figma:sync",
+    "encrypt": "node tools/encrypt.mjs",
+    "check:password": "node tools/check-plaintext-password.mjs",
+    "preview": "node tools/preview.mjs",
+    "check:subtitles": "node tools/check-subtitles.mjs"
   },
   "devDependencies": {
     "dotenv": "^16.4.5",
+    "staticrypt": "^3.5.4",
     "tsx": "^4.19.2"
   }
 }

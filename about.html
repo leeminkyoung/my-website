@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MK Lee — About" />
+    <meta name="description" content="About MK Lee, a New York-based UX designer with over seven years of experience, including five at Amazon, turning complex problems into simple solutions." />
     <title>About — MK Lee</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVSXSHT90"></script>
@@ -13,14 +13,16 @@
       gtag('js', new Date());
       gtag('config', 'G-FVVSXSHT90');
     </script>
+    <link rel="icon" type="image/svg+xml" href="images/chloemklee-favicon.svg" />
     <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
 
     <!-- ===== NAV ===== -->
     <header class="nav">
-      <nav class="nav__inner">
+      <nav class="nav__inner l-container l-container--shell">
         <a href="index.html" class="nav__logo">
           <img src="images/chloemklee-favicon.svg" alt="" class="nav__logo-icon" />
           MK Lee
@@ -37,21 +39,21 @@
 
       <!-- ===== ABOUT ===== -->
       <section class="about">
-        <div class="about__inner">
+        <div class="about__inner l-container l-container--shell">
           <div class="about__top">
 
             <div class="about__content">
               <h1 class="about__heading t-h1">I'm Min Kyoung Lee, and I go by MK.</h1>
               <div class="about__body">
-                <p>
+                <p class="t-body-2">
                   I have over seven years of design experience, working at Amazon
                   for the past five years. I specialize in transforming complex
                   problems into simple and elegant solutions both on and beyond
                   the screen.
                 </p>
-                <p>
+                <p class="t-body-2">
                   Feel free to check out my
-                  <a href="MK%20Lee-Resume.pdf" target="_blank" rel="noopener" class="about__resume-link">resume<span class="about__resume-arrow">↗</span></a>
+                  <a href="https://drive.google.com/file/d/10VtzweURw-QDAp2doY1bJI7c_Ar_SoOt/view?usp=sharing" target="_blank" rel="noopener" class="about__resume-link">resume<span class="about__resume-arrow">↗</span></a>
                   to learn more about me. Don't hesitate to reach out if you have any questions or fun topics to share with me.
                 </p>
               </div>
@@ -73,7 +75,7 @@
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
-      <div class="footer__inner">
+      <div class="footer__inner l-container l-container--shell">
         <div class="footer__links">
           <a href="mailto:chloe.mk.lee@gmail.com" class="footer__link t-h3">Email</a>
           <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">Github</a>

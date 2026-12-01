@@ -29,3 +29,6 @@ generated/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# 비공개 페이지 원본 (암호화 전 평문). 절대 커밋하지 않는다. npm run encrypt로 루트에 암호화본을 만든다.
+private-src/

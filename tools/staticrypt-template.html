@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  StatiCrypt 로그인 화면 템플릿 (npm run encrypt가 사용).
+  예전 JS 비밀번호 화면과 같은 마크업·클래스(.password-gate*)를 쓰고, 스타일은 사이트 CSS(tokens → layout → style)를 그대로 불러온다.
+  아래 script의 StatiCrypt 자리 표시자(슬래시-별표-대괄호 형태)는 빌드할 때 채워진다. 지우지 않는다.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <!-- 로그인 화면은 캐시하지 않는다 (StatiCrypt 기본값) -->
+    <meta http-equiv="cache-control" content="max-age=0" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <title>/*[|template_title|]*/0</title>
+    <link rel="icon" type="image/svg+xml" href="images/chloemklee-favicon.svg" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 템플릿 전용 요소만 여기에 둔다. 값은 모두 tokens.css 변수. */
+      .password-gate__form { display: flex; flex-direction: column; gap: var(--space-24); }
+      .password-gate__remember {
+        display: flex;
+        align-items: center;
+        gap: var(--space-8);
+        font-family: var(--font-mono);
+        font-size: var(--text-caption-3);
+        color: var(--color-text-caption);
+        cursor: pointer;
+      }
+      .password-gate__remember[hidden] { display: none; }
+      .password-gate__remember input { margin: 0; accent-color: var(--color-text-body); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== NAV ===== -->
+    <header class="nav">
+      <nav class="nav__inner l-container l-container--shell">
+        <a href="index.html" class="nav__logo">
+          <img src="images/chloemklee-favicon.svg" alt="" class="nav__logo-icon" />
+          MK Lee
+        </a>
+        <ul class="nav__links">
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="explorations.html">Explorations</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- 저장된 로그인으로 바로 열리는 경우 깜빡임을 막기 위해 처음에는 숨긴다 -->
+    <section class="password-gate" id="staticrypt_content" hidden>
+      <div class="password-gate__inner">
+        <div class="password-gate__content">
+          <h1 class="password-gate__title t-h1">This work is<br>password protected</h1>
+          <p class="password-gate__desc t-body-2">To respect confidentiality, access to this page is restricted. Please enter the password to view this work. Get in touch if you'd like more information.</p>
+          <form class="password-gate__form" id="staticrypt-form" action="#" method="post">
+            <div class="password-gate__field">
+              <input type="password" id="staticrypt-password" name="password" class="password-gate__input" placeholder="Enter password here" aria-label="Password" autocomplete="current-password" />
+              <button type="submit" class="password-gate__btn" aria-label="Submit">
+                <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 7H17M10 1L17 7L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <label class="password-gate__remember" id="staticrypt-remember-label" hidden>
+              <input type="checkbox" id="staticrypt-remember" name="remember" />
+              /*[|template_remember|]*/0
+            </label>
+          </form>
+          <p class="password-gate__error" id="staticrypt-error" role="alert" hidden>Incorrect password. Try again.</p>
+        </div>
+        <div class="password-gate__img-wrap"><img src="images/pw.jpg" alt="" class="password-gate__img" /></div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer__inner l-container l-container--shell">
+        <div class="footer__links">
+          <a href="mailto:chloe.mk.lee@gmail.com" class="footer__link t-h3">Email</a>
+          <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">Github</a>
+          <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">LinkedIn</a>
+        </div>
+        <p class="footer__copy">© MK Lee 2026 All Rights Reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      // StatiCrypt가 빌드할 때 채우는 값
+      const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
+      const isRememberEnabled = /*[|is_remember_enabled|]*/ 0,
+        staticryptConfig = /*[|staticrypt_config|]*/ 0;
+
+      const templateConfig = {
+        rememberExpirationKey: "staticrypt_expiration",
+        rememberPassphraseKey: "staticrypt_passphrase",
+        replaceHtmlCallback: null,
+        clearLocalStorageCallback: null,
+      };
+
+      const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+
+      const gate = document.getElementById("staticrypt_content");
+      const input = document.getElementById("staticrypt-password");
+      const error = document.getElementById("staticrypt-error");
+
+      // 저장된 로그인("Remember me")이 있으면 바로 연다. 없으면 로그인 화면을 보여준다.
+      window.onload = async function () {
+        const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+        if (!isSuccessful) {
+          gate.hidden = false;
+          if (isRememberEnabled) {
+            document.getElementById("staticrypt-remember-label").hidden = false;
+          }
+          input.focus();
+        }
+      };
+
+      document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const isRememberChecked = document.getElementById("staticrypt-remember").checked;
+        const { isSuccessful } = await staticrypt.handleDecryptionOfPage(input.value, isRememberChecked);
+        if (!isSuccessful) {
+          error.hidden = false;
+          input.value = "";
+          input.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

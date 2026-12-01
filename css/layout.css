@@ -17,6 +17,13 @@
   padding-inline: var(--page-gutter);
 }
 
+/* Shell — Nav, 홈, About, Explorations, Footer 폭 (최대 1200, 여백 40/32/20) */
+
+.l-container--shell {
+  max-width: var(--shell-max);
+  padding-inline: var(--shell-gutter);
+}
+
 /* Stack — 세로 방향 간격 (자식의 margin은 gap으로 대체) */
 
 .l-stack {
