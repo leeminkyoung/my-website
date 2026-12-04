@@ -90,7 +90,11 @@ The v2 pages don't load `layout.css` or `style.css`. `index.html`, `about.html`,
 - Case-study markup: `cs2-hero` (title, `cs2-hero__subtitle`, `h2-meta cs2-tags` with `h2-tag`, optional `cs2-hero__desc`) → `cs2-cover` → `cs2-body` (`cs2-meta cs2-grid cs2-grid--3`, then `cs2-section` with `cs2-text`, `cs2-h2` / `cs2-h3`, `cs2-lede`, `cs2-grid--2` / `--media`, `cs2-video`, `cs2-img`, `cs2-caption`, `cs2-split-group` / `cs2-split` (`--media-start`, `__media`)). `npm run check:subtitles` reads `cs2-hero__subtitle`.
 - `.is-tbd` marks content that isn't written yet: blue text (light `#2438FF`, dark `#8C9BFF`), and a blue dashed border on empty `cs2-video` boxes and placeholder images. Remove the class when the real content goes in.
 
-### Name link target (switching home-v2 to index)
+### Home and Graphics URLs
+
+The v2 home is now `index.html` and v2 Graphics is `explorations.html` (switched 2026-12-04). `home-v2.html` and `explorations-v2.html` are redirect stubs only. The old v1 home is backed up outside the repo.
+
+#### Name link target (historical)
 
 The "MK Lee" link in the header points to `home-v2.html`. It's written in each page's header, in these files:
 

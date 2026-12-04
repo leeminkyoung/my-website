@@ -10,6 +10,12 @@ const cards = [...index.matchAll(
   /<a href="([^"#]+\.html)" class="project-card__link">[\s\S]*?<span class="project-card__category[^"]*">([^<]*)<\/span>/g,
 )];
 
+if (cards.length === 0) {
+  // v2 홈(index.html)은 카드 부제목이 없는 목록형이라 비교할 대상이 없다
+  console.log('홈에 부제목 카드가 없습니다(v2 목록형 홈). 비교를 건너뜁니다.');
+  process.exit(0);
+}
+
 let failed = 0;
 for (const [, page, cardSub] of cards) {
   const priv = path.join(ROOT, 'private-src', page);

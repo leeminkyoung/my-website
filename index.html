@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MK Lee is a UX designer in New York who designs GenAI-powered experiences and the design systems behind them, helping advertisers turn conversation into action." />
+    <meta name="description" content="MK Lee is a UX designer in New York who designs GenAI experiences and the design systems behind them, helping advertisers turn conversation into action." />
     <title>MK Lee</title>
-    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVVSXSHT90"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -13,162 +12,171 @@
       gtag('js', new Date());
       gtag('config', 'G-FVVSXSHT90');
     </script>
-
-    <!-- Open Graph -->
     <meta property="og:title" content="MK Lee" />
     <meta property="og:description" content="MK Lee is a UX designer in New York who designs GenAI-powered experiences and the design systems behind them, helping advertisers turn conversation into action." />
     <meta property="og:image" content="https://mklee.site/images/MKLee-color.png" />
     <meta property="og:url" content="https://mklee.site" />
     <meta property="og:type" content="website" />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MK Lee" />
     <meta name="twitter:description" content="MK Lee is a UX designer in New York who designs GenAI-powered experiences and the design systems behind them, helping advertisers turn conversation into action." />
     <meta name="twitter:image" content="https://mklee.site/images/MKLee-color.png" />
     <link rel="icon" type="image/svg+xml" href="images/chloemklee-favicon.svg" />
+
+    <!-- 테마: 첫 페인트 전에 적용해 깜빡임을 막는다 -->
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('theme') } catch (e) {}
+        // 기본은 다크. 방문자가 토글로 고른 값이 있으면 그 값을 쓴다
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark'
+      })()
+    </script>
+
     <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home-v2.css" />
   </head>
   <body>
 
-    <!-- ===== NAV ===== -->
-    <header class="nav">
-      <nav class="nav__inner l-container l-container--shell">
-        <a href="index.html" class="nav__logo">
-          <img src="images/chloemklee-favicon.svg" alt="" class="nav__logo-icon" />
-          MK Lee
-        </a>
-        <ul class="nav__links">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="explorations.html">Explorations</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
+    <!-- ===== HEADER ===== -->
+    <header class="h2-header">
+      <div class="h2-header__id">
+        <a href="index.html" class="h2-header__name">MK Lee</a>
+        <span class="h2-header__role">UX Designer @Amazon Ads · GenAI &amp; Design Systems</span>
+      </div>
+      <nav class="h2-header__links" aria-label="Main">
+        <a href="explorations.html">Graphics</a>
+        <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/10VtzweURw-QDAp2doY1bJI7c_Ar_SoOt/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <button class="h2-theme" type="button" aria-label="Switch to dark mode">
+          <!-- 파비콘 별. 테마가 바뀔 때마다 45° 돈다 -->
+          <svg class="h2-theme__star" viewBox="0 0 94 94" aria-hidden="true">
+            <path d="M45.79 0.76405C46.0373 -0.254689 47.4861 -0.254687 47.7335 0.764052L54.0924 26.9538C54.2522 27.6119 55.0061 27.9242 55.5845 27.5719L78.5999 13.5493C79.4951 13.0039 80.5196 14.0283 79.9741 14.9236L65.9516 37.939C65.5992 38.5173 65.9115 39.2713 66.5696 39.4311L92.7594 45.79C93.7781 46.0373 93.7781 47.4861 92.7594 47.7335L66.5696 54.0924C65.9115 54.2522 65.5992 55.0061 65.9516 55.5845L79.9741 78.5999C80.5196 79.4951 79.4951 80.5196 78.5999 79.9742L55.5845 65.9516C55.0061 65.5993 54.2522 65.9116 54.0924 66.5696L47.7335 92.7594C47.4861 93.7782 46.0373 93.7782 45.79 92.7594L39.4311 66.5696C39.2713 65.9116 38.5173 65.5993 37.939 65.9516L14.9236 79.9742C14.0283 80.5196 13.0038 79.4951 13.5493 78.5999L27.5719 55.5845C27.9242 55.0061 27.6119 54.2522 26.9538 54.0924L0.764034 47.7335C-0.254705 47.4861 -0.254702 46.0373 0.764037 45.79L26.9538 39.4311C27.6119 39.2713 27.9242 38.5173 27.5719 37.939L13.5493 14.9236C13.0038 14.0283 14.0283 13.0039 14.9236 13.5493L37.939 27.5719C38.5173 27.9242 39.2713 27.6119 39.4311 26.9538L45.79 0.76405Z" />
+          </svg>
+        </button>
       </nav>
     </header>
 
     <main>
 
       <!-- ===== HERO ===== -->
-      <section class="hero">
-        <div class="hero__inner l-container l-container--shell">
-          <p class="hero__text t-h3">
-            Hi! I'm MK (Min Kyoung) Lee, a UX designer currently
-            based in New York. I design GenAI-powered experiences and
-            the design systems behind them, helping advertisers turn
-            conversation into action across Amazon Ads.
-          </p>
+      <section class="h2-hero">
+        <h1 class="h2-hero__text">
+          Hi! I’m MK Lee. I design <span aria-hidden="true">✨</span> GenAI experiences and the <span aria-hidden="true">🧩</span> design systems,
+          helping advertisers turn conversation into action across Amazon Ads.
+        </h1>
+        <figure class="h2-portrait">
+          <img src="images/chloemklee.png" alt="MK Lee" />
+        </figure>
+      </section>
+
+      <!-- ===== WORK ===== -->
+      <!-- 데스크톱: 왼쪽 목록이 화면 아래에 붙어 있고, 스크롤 중인 이미지에 맞춰 펼쳐진다.
+           모바일: 목록을 숨기고 이미지마다 아래에 설명(figcaption)을 보여준다. -->
+      <section class="h2-work" id="work" aria-label="Selected work">
+
+        <ol class="h2-list">
+          <li class="h2-list__item is-active" data-index="0">
+            <button type="button" class="h2-list__title"><span class="h2-num">01.</span>Ads Agent Conversational Threads</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">Launched July 2026</span><span class="h2-tag">Interaction Design</span><span class="h2-tag">Information Architecture</span><span class="h2-tag">AI</span></p>
+              <p>Persistent conversations advertisers can search, organize, and resume, with the account behind each one always visible. I owned the end-to-end design, from the first proof of concept in January 2026 to the final spec. Threads, Search, Folders, and Favorites launched together in July 2026, and Threads is now a reusable pattern in the Storm design system.</p>
+              <a class="h2-btn h2-btn--locked" href="ads-agent-threads.html"><svg class="h2-btn__lock" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7.25" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>View<span class="h2-sr"> (password protected)</span></a>
+            </div></div>
+          </li>
+          <li class="h2-list__item" data-index="1">
+            <button type="button" class="h2-list__title"><span class="h2-num">02.</span>Ads Agent Explore Panel</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">Design system pattern</span><span class="h2-tag">Discovery</span><span class="h2-tag">Interaction Design</span><span class="h2-tag">AI</span></p>
+              <p>A side panel that shows advertisers what the agent can do and turns each task into a ready-to-edit prompt. An empty chat box gives advertisers few clues about what an agent can do. I designed a browsable view of its capabilities for each page and account, written as plain-language tasks, and handed off a complete spec covering states, resize rules, and accessibility.</p>
+              <a class="h2-btn h2-btn--locked" href="ads-agent-explore-panel.html"><svg class="h2-btn__lock" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7.25" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>View<span class="h2-sr"> (password protected)</span></a>
+            </div></div>
+          </li>
+          <li class="h2-list__item" data-index="2">
+            <button type="button" class="h2-list__title"><span class="h2-num">03.</span>Ads Agent Design System</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">Shared components</span><span class="h2-tag">Design System</span><span class="h2-tag">Conversation Design</span><span class="h2-tag">AI</span></p>
+              <p>Shared patterns for conversation, AI responses, and agent actions across a GenAI experience for advertisers. As the agent took on more tasks, each new capability risked bringing its own patterns. I built shared conversational components and interaction rules, so teams could design new agent experiences consistently and advertisers would know what to expect from every response.</p>
+              <a class="h2-btn h2-btn--locked" href="a3c-threads.html"><svg class="h2-btn__lock" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7.25" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>View<span class="h2-sr"> (password protected)</span></a>
+            </div></div>
+          </li>
+          <li class="h2-list__item" data-index="3">
+            <button type="button" class="h2-list__title"><span class="h2-num">04.</span>Amazon Marketing Cloud</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">AI</span><span class="h2-tag">Data</span><span class="h2-tag">Interaction Design</span></p>
+              <p>An AI query editor that helps advertisers surface insights, reduce manual analysis, and act on data faster.</p>
+              <a class="h2-btn" href="https://advertising.amazon.com/resources/whats-new/enhanced-ads-agent-interactivity-for-amazon-marketing-cloud?ref_=a20m_us_search_title" target="_blank" rel="noopener">View ↗</a>
+            </div></div>
+          </li>
+          <li class="h2-list__item" data-index="4">
+            <button type="button" class="h2-list__title"><span class="h2-num">05.</span>Amazon Ads Brand Refresh</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">WCAG-compliant</span><span class="h2-tag">Design System</span><span class="h2-tag">CMS</span><span class="h2-tag">Project Management</span></p>
+              <p>Bringing the new brand to the Amazon Ads websites with a design system, CMS updates, and reusable templates. Unified the Amazon Ads website and Amazon Ads Academy under one WCAG-compliant design system, and rolled out CMS templates organization-wide with guidelines and training.</p>
+              <a class="h2-btn h2-btn--locked" href="brand-refresh.html"><svg class="h2-btn__lock" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7.25" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>View<span class="h2-sr"> (password protected)</span></a>
+            </div></div>
+          </li>
+          <li class="h2-list__item" data-index="5">
+            <button type="button" class="h2-list__title"><span class="h2-num">06.</span>Amazon Ads Academy</button>
+            <div class="h2-list__detail"><div>
+              <p class="h2-meta"><span class="h2-tag">Interaction Design</span><span class="h2-tag">Design System</span><span class="h2-tag">Project Management</span></p>
+              <p>Rebuilding the Amazon Ads learning console through interaction design, a design system, and project work.</p>
+              <a class="h2-btn h2-btn--locked" href="aaa.html"><svg class="h2-btn__lock" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7.25" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>View<span class="h2-sr"> (password protected)</span></a>
+            </div></div>
+          </li>
+        </ol>
+
+        <div class="h2-media">
+          <a class="h2-shot" href="ads-agent-threads.html" data-index="0">
+            <img src="images/A3C%20Threads/05b653ae-da50-4c.jpg" alt="Amazon Ads Agent Conversational Threads" />
+            <span class="h2-shot__caption"><span class="h2-num">01.</span>Ads Agent Conversational Threads<small>Persistent conversations advertisers can search, organize, and resume.</small></span>
+          </a>
+          <a class="h2-shot" href="ads-agent-explore-panel.html" data-index="1">
+            <img src="images/A3C%20Explore/Ads-Agent-Amazon-2.jpg" alt="Amazon Ads Agent Explore Panel" />
+            <span class="h2-shot__caption"><span class="h2-num">02.</span>Ads Agent Explore Panel<small>Showing advertisers what the agent can do.</small></span>
+          </a>
+          <a class="h2-shot" href="a3c-threads.html" data-index="2">
+            <img src="images/A3C%20DS/apcVideoPoster_03.jpg" alt="Amazon Ads Agent Design System" />
+            <span class="h2-shot__caption"><span class="h2-num">03.</span>Ads Agent Design System<small>A shared design language for a conversational ads agent.</small></span>
+          </a>
+          <a class="h2-shot" href="https://advertising.amazon.com/resources/whats-new/enhanced-ads-agent-interactivity-for-amazon-marketing-cloud?ref_=a20m_us_search_title" target="_blank" rel="noopener" data-index="3">
+            <img src="images/AMC/1791207718633.png" alt="Amazon Marketing Cloud" />
+            <span class="h2-shot__caption"><span class="h2-num">04.</span>Amazon Marketing Cloud<small>An AI query editor for faster insights.</small></span>
+          </a>
+          <a class="h2-shot" href="brand-refresh.html" data-index="4">
+            <img src="images/Brand%20Refresh/Brand-Refresh.gif" alt="Amazon Ads Brand Refresh" />
+            <span class="h2-shot__caption"><span class="h2-num">05.</span>Amazon Ads Brand Refresh<small>Website and content management system update.</small></span>
+          </a>
+          <a class="h2-shot" href="aaa.html" data-index="5">
+            <img src="images/Amazon%20Ads%20Academy/Amazon%20Ads%20Academy%20Main.png" alt="Amazon Ads Academy" />
+            <span class="h2-shot__caption"><span class="h2-num">06.</span>Amazon Ads Academy<small>Rebuilding Amazon Ads's learning console.</small></span>
+          </a>
         </div>
       </section>
 
-      <!-- ===== PROJECTS ===== -->
-      <section class="projects" id="projects">
-        <div class="projects__inner l-container l-container--shell">
-          <div class="projects__grid l-grid l-grid--2">
-
-            <article class="project-card">
-              <a href="ads-agent-threads.html" class="project-card__link">
-                <div class="project-card__img">
-                  <img src="images/A3C%20Threads/05b653ae-da50-4c.jpg" alt="Amazon Ads Agent Conversational Threads" />
-                </div>
-                <div class="project-card__info">
-                  <h2 class="project-card__title t-h2">Amazon Ads Agent Conversational Threads</h2>
-                  <span class="project-card__category t-body-2">Search, organize, and resume conversations without losing context</span>
-                </div>
-              </a>
-              <div class="project-card__tags">
-                <span class="tag t-caption-3 tag--blue">Interaction Design</span>
-                <span class="tag t-caption-3 tag--purple">AI</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <a href="ads-agent-explore-panel.html" class="project-card__link">
-                <div class="project-card__img">
-                  <img src="images/A3C%20Explore/Ads-Agent-Amazon-2.jpg" alt="Amazon Ads Agent Explore Panel" />
-                </div>
-                <div class="project-card__info">
-                  <h2 class="project-card__title t-h2">Amazon Ads Agent Explore Panel</h2>
-                  <span class="project-card__category t-body-2">Helping advertisers discover what the agent can do</span>
-                </div>
-              </a>
-              <div class="project-card__tags">
-                <span class="tag t-caption-3 tag--blue">Interaction Design</span>
-                <span class="tag t-caption-3 tag--purple">AI</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <a href="a3c-threads.html" class="project-card__link">
-                <div class="project-card__img">
-                  <img src="images/A3C%20DS/apcVideoPoster_03.jpg" alt="Amazon Ads Agent Design System" />
-                </div>
-                <div class="project-card__info">
-                  <h2 class="project-card__title t-h2">Amazon Ads Agent Design System</h2>
-                  <span class="project-card__category t-body-2">A shared design language for a conversational ads agent</span>
-                </div>
-              </a>
-              <div class="project-card__tags">
-                <span class="tag t-caption-3 tag--blue">Interaction Design</span>
-                <span class="tag t-caption-3 tag--olive">Design System</span>
-                <span class="tag t-caption-3 tag--purple">AI</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <a href="brand-refresh.html" class="project-card__link">
-                <div class="project-card__img">
-                  <img src="images/Brand Refresh/Brand-Refresh.gif" alt="Amazon Brand Refresh" />
-                </div>
-                <div class="project-card__info">
-                  <h2 class="project-card__title t-h2">Amazon Brand Refresh</h2>
-                  <span class="project-card__category t-body-2">Website and Content Management System Update</span>
-                </div>
-              </a>
-              <div class="project-card__tags">
-                <span class="tag t-caption-3 tag--blue">Interaction Design</span>
-                <span class="tag t-caption-3 tag--olive">Design System</span>
-                <span class="tag t-caption-3 tag--pink">Project Management</span>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <a href="aaa.html" class="project-card__link">
-                <div class="project-card__img">
-                  <img src="images/Amazon Ads Academy/Amazon Ads Academy Main.png" alt="Amazon Ads Academy" />
-                </div>
-                <div class="project-card__info">
-                  <h2 class="project-card__title t-h2">Amazon Ads Academy</h2>
-                  <span class="project-card__category t-body-2">Rebuilding Amazon Ads's Learning Console</span>
-                </div>
-              </a>
-              <div class="project-card__tags">
-                <span class="tag t-caption-3 tag--blue">Interaction Design</span>
-                <span class="tag t-caption-3 tag--olive">Design System</span>
-                <span class="tag t-caption-3 tag--pink">Project Management</span>
-              </div>
-            </article>
-
-          </div>
+      <!-- ===== ABOUT ===== -->
+      <section class="h2-about" aria-label="About">
+        <div class="h2-about__text">
+          <p>I’m Min Kyoung Lee, and I go by MK. I have over seven years of design experience, working at Amazon for the past five years. I specialize in transforming complex problems into simple and elegant solutions, both on and beyond the screen.</p>
+          <p>When I’m not designing, I spend my time weight training or playing sports, creating small apps by vibe coding, and lately, exploring Zelda: Tears of the Kingdom.</p>
+          <p>Thanks for stopping by :)</p>
         </div>
       </section>
 
     </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-      <div class="footer__inner l-container l-container--shell">
-        <div class="footer__links">
-          <a href="mailto:chloe.mk.lee@gmail.com" class="footer__link t-h3">Email</a>
-          <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">Github</a>
-          <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">LinkedIn</a>
-        </div>
-        <p class="footer__copy">© MK Lee 2026 All Rights Reserved</p>
+    <footer class="h2-footer">
+      <a class="h2-footer__email" href="mailto:chloe.mk.lee@gmail.com">chloe.mk.lee@gmail.com</a>
+      <div class="h2-footer__links">
+        <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener">Github ↗</a>
+        <span class="h2-footer__copy">© MK Lee 2026</span>
       </div>
     </footer>
 
-    <script src="js/main.js" type="module"></script>
+    <script src="js/site-v2.js"></script>
+    <script src="js/home-v2.js"></script>
     <script src="js/private-gate.js" type="module"></script>
   </body>
 </html>
