@@ -92,7 +92,7 @@ The v2 pages don't load `layout.css` or `style.css`. `index.html`, `about.html`,
 
 ### Home and Graphics URLs
 
-The v2 home is now `index.html` and v2 Graphics is `explorations.html` (switched 2026-12-04). `home-v2.html` and `explorations-v2.html` are redirect stubs only. The old v1 home is backed up outside the repo.
+The v2 home is now `index.html` and v2 Graphics is `explorations.html` (switched 2026-12-04). The draft URLs `home-v2.html` / `explorations-v2.html` and the v1 `about.html` were removed (2026-12-04). v1 copies of the home, Graphics, and About pages are kept locally in `../mklee-site-archive/`, not in the repo.
 
 #### Name link target (historical)
 

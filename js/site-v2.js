@@ -1,5 +1,5 @@
 // v2 디자인 공통: 라이트/다크 테마 토글, 모바일·태블릿 헤더 숨김
-// home-v2.html, explorations-v2.html, 케이스 스터디 상세(private-src/*), 로그인 화면(tools/staticrypt-template.html)이 함께 쓴다.
+// index.html, explorations.html, 케이스 스터디 상세(private-src/*), 로그인 화면(tools/staticrypt-template.html)이 함께 쓴다.
 // 첫 페인트 전 테마 적용은 각 페이지 <head>의 인라인 스크립트가 맡는다.
 ;(function () {
   // ---- 테마 토글 ----

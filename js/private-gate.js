@@ -1,4 +1,4 @@
-// 비공개 케이스 스터디 비밀번호 팝업 (home-v2.html, index.html 공통)
+// 비공개 케이스 스터디 비밀번호 팝업 (홈 index.html)
 //
 // 비공개 페이지 링크를 누르면 이동하기 전에 홈 위에 비밀번호 팝업을 띄운다.
 // - 비밀번호 확인: 대상 페이지(StatiCrypt 암호화본)를 fetch해서 staticryptConfig(암호문, salt)를 꺼내고,
