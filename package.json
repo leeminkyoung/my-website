@@ -9,6 +9,7 @@
     "encrypt": "node tools/encrypt.mjs",
     "check:password": "node tools/check-plaintext-password.mjs",
     "preview": "node tools/preview.mjs",
+    "preview:v2": "PREVIEW_HOME=home-v2.html node tools/preview.mjs",
     "check:subtitles": "node tools/check-subtitles.mjs"
   },
   "devDependencies": {

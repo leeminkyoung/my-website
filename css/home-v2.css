@@ -1,0 +1,468 @@
+/* =============================================
+   홈 시안 v2 — Aileen식 작업 목록 + Ata식 히어로 + 라이트/다크 테마
+   tokens.css의 폰트·간격·인터랙션 토큰을 쓰고, 색만 테마별로 따로 정의한다.
+   ============================================= */
+
+:root,
+:root[data-theme='light'] {
+  --h2-bg:      #F9F8F6;
+  --h2-surface: #EFEEEB;
+  --h2-text:    #141414;
+  --h2-muted:   #6C6C6C;
+  --h2-line:    #DCDAD6;
+  --h2-img-border: var(--color-border-img);  /* #DEDEDE */
+  --h2-shadow:  0 18px 40px rgba(0, 0, 0, 0.14);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --h2-bg:      #171615;
+  --h2-surface: #22211F;
+  --h2-text:    #F2F1EE;
+  --h2-muted:   #9A9893;
+  --h2-line:    #34322F;
+  --h2-img-border: #3A3835;
+  --h2-shadow:  0 18px 40px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--h2-bg);
+  color: var(--h2-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-slow) var(--ease-default),
+              color var(--duration-slow) var(--ease-default);
+}
+
+img { display: block; max-width: 100%; }
+
+/* 텍스트 선택 색: 반투명으로 해서 줄이 겹쳐도 글자 꼬리(g, y)가 가려지지 않게 */
+::selection { background: rgba(120, 140, 255, 0.35); color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+a:hover,
+button:hover { opacity: var(--opacity-hover); }
+
+a,
+button { transition: opacity var(--duration-fast) var(--ease-default); }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+main,
+.h2-header,
+.h2-footer {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-64);
+}
+
+/* ---- Header ---- */
+.h2-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-16);
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-block: var(--space-32);
+}
+
+.h2-header__id {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.h2-header__name {
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.035em;  /* 히어로 문장과 같은 자간 */
+  white-space: nowrap;
+}
+
+/* 역할 문구와 프로젝트 제목이 함께 쓰는 크기 */
+:root { --h2-role-size: var(--text-body-2); }
+
+.h2-header__role { color: var(--h2-muted); font-size: var(--h2-role-size); white-space: nowrap; }
+
+.h2-header__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  white-space: nowrap;
+}
+
+.h2-theme {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.h2-theme svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  transition: transform var(--duration-slow) var(--ease-default);
+}
+
+:root[data-theme='light'] .h2-theme svg { transform: rotate(45deg); }
+
+/* ---- Hero ---- */
+.h2-hero {
+  display: grid;
+  /* 글 폭만큼만 열을 잡고 사진을 바로 옆에 붙인다 (넓은 화면에서 사진이 오른쪽 끝으로 밀리지 않게) */
+  grid-template-columns: minmax(0, max-content) minmax(220px, 340px);
+  justify-content: start;
+  align-items: center;
+  gap: var(--space-80);
+  padding-block: calc(var(--space-80) + var(--space-8)) calc(var(--space-120) + var(--space-32));  /* 88 / 152. 처음 96/160과 48/80 사이에서 사용자와 맞춘 값 */
+}
+
+.h2-hero__text {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 54px);
+  font-weight: var(--weight-medium);
+  line-height: 1.05;  /* 선택 시 g·y 꼬리가 가려지는 문제는 반투명 ::selection으로 해결 */
+  letter-spacing: -0.035em;
+  max-width: 15em;  /* 글자 크기에 비례: 화면 폭이 달라도 줄바꿈과 사진까지 거리가 비슷하게 유지 */
+}
+
+
+/* 히어로 사진: 원형. 테두리는 기존 홈 이미지 테두리와 같은 값 */
+.h2-portrait {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-circle);
+  background: var(--h2-surface);
+}
+
+.h2-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+/* ---- Work (Aileen 스타일) ---- */
+.h2-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);  /* 텍스트 1 : 이미지 2 */
+  gap: var(--space-64);
+  padding-bottom: var(--space-160);
+}
+
+/* 열의 맨 아래에 놓고, 스크롤하는 동안 화면 아래 40px에 붙어 있게 한다 */
+.h2-list {
+  position: sticky;
+  bottom: var(--space-40);
+  align-self: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-thin) solid var(--h2-line);
+}
+
+.h2-list__item { border-bottom: var(--border-thin) solid var(--h2-line); }
+
+.h2-list__title {
+  display: flex;
+  gap: var(--space-16);
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--h2-muted);
+  font: inherit;
+  font-size: var(--h2-role-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.h2-list__item.is-active .h2-list__title { color: var(--h2-text); }
+
+/* 번호는 제목과 같은 색 (펼쳐지면 함께 밝아진다) */
+.h2-num { color: inherit; font-variant-numeric: tabular-nums; }
+
+/* 펼침: grid-template-rows 0fr → 1fr */
+.h2-list__detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-default);
+}
+
+.h2-list__detail > div { overflow: hidden; }
+
+.h2-list__item.is-active .h2-list__detail { grid-template-rows: 1fr; }
+
+/* 번호 열(고정 폭) 다음부터 제목과 같은 선에 맞춘다 */
+.h2-num { flex: 0 0 var(--h2-num-w); }
+
+.h2-list { --h2-num-w: 36px; }
+
+.h2-list__detail > div { padding-left: calc(var(--h2-num-w) + var(--space-16)); }
+
+.h2-list__detail p {
+  margin-block: var(--space-8) 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* View 버튼이 없는 프로젝트(DevRev)도 아래 구분선과 여백을 둔다 */
+.h2-list__detail > div > :last-child:not(.h2-btn) { margin-bottom: var(--space-20); }
+
+/* 회사명 + 태그를 한 줄의 텍스트로. 버튼과 헷갈리지 않게 테두리 없이 · 로 구분 */
+.h2-list__detail .h2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  color: var(--h2-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* 구분점은 앞 항목 뒤에 붙여서, 줄이 바뀌어도 새 줄이 점으로 시작하지 않게 한다 */
+.h2-meta > span:not(:last-child)::after { content: '·'; margin-inline: 0.6em; }
+
+.h2-btn {
+  display: inline-block;
+  margin-block: var(--space-20);
+  padding: 6px 18px;
+  border: var(--border-thin) solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+/* 비밀번호로 잠긴 프로젝트: View 앞에 자물쇠 */
+.h2-btn--locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.h2-btn__lock { flex: none; }
+
+/* 화면에는 안 보이고 스크린 리더만 읽는 텍스트 */
+.h2-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.h2-media { display: grid; gap: var(--space-40); }
+
+.h2-shot {
+  display: block;
+  overflow: hidden;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+.h2-shot:hover { opacity: 1; }
+
+.h2-shot img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-default);
+}
+
+.h2-shot:hover img { transform: scale(1.02); }
+
+/* 데스크톱에서는 왼쪽 목록이 설명을 맡으므로 숨긴다 */
+.h2-shot__caption { display: none; }
+
+/* ---- About ---- */
+.h2-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);  /* 텍스트 1 : 이미지 2 */
+  gap: var(--space-64);
+  padding-bottom: var(--space-160);
+}
+
+/* 사진 없이, 작업 이미지 열과 같은 선에서 시작한다 */
+.h2-about__text { grid-column: 2; max-width: 640px; }
+
+.h2-about__text p { margin: 0 0 var(--space-20); }
+
+/* ---- Footer ---- */
+.h2-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-32);
+  padding-block: var(--space-64);
+  border-top: var(--border-thin) solid var(--h2-line);
+}
+
+.h2-footer__email {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+.h2-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  color: var(--h2-muted);
+  font-size: var(--text-caption-2);
+}
+
+/* ---- Graphics 페이지 ---- */
+/* 사진 없이 인트로 문장만: 한 열로, 홈 인트로와 같은 글자 크기 */
+.h2-hero--solo { grid-template-columns: minmax(0, 960px); }
+
+/* 홈 인트로보다 한 단계 작게 (54px → 36px) */
+.h2-hero--solo .h2-hero__text {
+  max-width: none;  /* 홈 히어로의 15em 제한을 풀고 열 폭(960)까지 한 줄을 길게 쓴다 */
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* 갤러리: 3열. 열마다 이미지를 직접 지정해 두어, 순서를 바꿔도 다른 이미지가 밀리지 않는다 */
+.h2-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-16);
+  padding-bottom: var(--space-160);
+}
+
+.h2-gallery__col { display: grid; gap: var(--space-16); }
+
+.h2-gallery img {
+  width: 100%;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+/* 메뉴에서 현재 페이지 */
+/* 현재 페이지: 밑줄 대신 회색 (역할 문구와 같은 색, 대비 통과) */
+.h2-header__links a[aria-current='page'] { color: var(--h2-muted); }
+
+/* ---- 모바일·태블릿 Nav: 위에 붙어 있다가, 아래로 스크롤하면 숨고 위로 올리면 다시 나타난다 ---- */
+/* 아이패드 가로(1100px 초과)도 터치 기기면 포함한다. JS의 같은 조건과 맞춘다. */
+@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
+  .h2-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: var(--h2-bg);
+    transition: transform var(--duration-slow) var(--ease-default),
+                background-color var(--duration-slow) var(--ease-default);
+  }
+
+  .h2-header.is-hidden { transform: translateY(-100%); }
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1100px) {
+
+  main,
+  .h2-header,
+  .h2-footer { padding-inline: var(--space-40); }
+
+  :root { --h2-role-size: 16px; }
+
+  .h2-hero { gap: var(--space-48); }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 799px) {
+  .h2-gallery { grid-template-columns: 1fr; padding-bottom: var(--space-96); }
+
+  .h2-hero--solo .h2-hero__text { font-size: clamp(22px, 6vw, 26px); }
+
+  main,
+  .h2-header,
+  .h2-footer { padding-inline: var(--space-20); }
+
+  .h2-header { padding-block: var(--space-20); }
+
+  .h2-header__id { flex-direction: column; gap: 2px; }
+
+  :root { --h2-role-size: clamp(12px, 3.6vw, 14px); }
+
+  /* 모바일: 메뉴는 항상 이름 아래 줄로 */
+  .h2-header__links { flex-basis: 100%; gap: var(--space-16); font-size: 16px; }
+
+  .h2-hero {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-48) var(--space-96);
+  }
+
+  .h2-hero__text { font-size: clamp(26px, 7vw, 34px); }
+
+  .h2-portrait { width: min(200px, 55%); }
+
+  .h2-work,
+  .h2-about { grid-template-columns: 1fr; padding-bottom: var(--space-96); }
+
+  .h2-about__text { grid-column: auto; }
+
+  .h2-list { display: none; }
+
+  .h2-shot { background: none; border: 0; border-radius: 0; }
+
+  .h2-shot img {
+    border: var(--border-thin) solid var(--h2-img-border);
+    border-radius: var(--radius-md);
+    background: var(--h2-surface);
+  }
+
+  .h2-shot__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-8);
+    padding-top: var(--space-16);
+    font-size: var(--h2-role-size);
+  }
+
+  .h2-shot__caption small {
+    flex-basis: 100%;
+    color: var(--h2-muted);
+    font-size: 14px;
+  }
+
+  .h2-footer { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after { transition: none !important; }
+}

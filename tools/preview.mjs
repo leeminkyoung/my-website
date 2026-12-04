@@ -25,6 +25,8 @@ const BLOCKED = /(^|\/)(\.env|\.git|\.claude|node_modules)(\/|$)/;
 
 function resolveFile(urlPath) {
   let rel = decodeURIComponent(urlPath.split('?')[0]).replace(/^\/+/, '');
+  // PREVIEW_HOME을 주면 주소창의 / (루트)에서 그 파일을 보여준다. 예: PREVIEW_HOME=home-v2.html
+  if (rel === '' && process.env.PREVIEW_HOME) rel = process.env.PREVIEW_HOME;
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   if (BLOCKED.test(rel)) return null;
 

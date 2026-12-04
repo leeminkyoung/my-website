@@ -69,9 +69,36 @@ Give every text element a `t-*` class. Change color with a component class, not 
 6. Known exceptions:
    - `.hero__text` is t-h3 at Regular weight.
    - The mobile About heading uses the h2 size.
-   - `.password-gate__inner` is the StatiCrypt login screen (`tools/staticrypt-template.html`), so it uses the shell tokens instead of the l-* classes.
+   - `.password-gate*` in `style.css` is the old login screen. It's no longer used by the template (see "v2 design" below).
    - Some live-site gaps fall outside the spacing scale (6, 12, 4). They are kept as `--gap-*` component tokens.
    - The resume link has an underline and hover state at every breakpoint.
+
+## v2 design (home-v2, Graphics, case studies, login screen)
+
+The v2 pages don't load `layout.css` or `style.css`. `index.html`, `about.html`, and `explorations.html` still use the old system above.
+
+| File | What it holds |
+|------|---------------|
+| `css/home-v2.css` | Theme colors (`--h2-*`, light/dark), base type, header, footer, mobile header hide, home and Graphics sections |
+| `css/case-study-v2.css` | Case-study body (`cs2-*`), login screen (`cs2-gate*`), `.is-tbd`, `--cs2-*` values |
+| `js/site-v2.js` | Shared: theme toggle (saves `theme` in localStorage) and mobile/tablet header hide |
+| `js/home-v2.js` | Home only: work list that follows the scrolled image. Load it after `site-v2.js` |
+
+- CSS order: `tokens.css` → `home-v2.css` (→ `case-study-v2.css` on case studies and the login screen).
+- Every v2 page has the same `<head>` theme script (applies `data-theme` before first paint, default dark), the same `<header class="h2-header">` and `<footer class="h2-footer">`, and loads `js/site-v2.js`. Copy them from `home-v2.html` when you change one.
+- Breakpoints follow `home-v2.css`: 1100px and below (tablet, sticky header that hides on scroll), 799px and below (mobile).
+- Case-study markup: `cs2-hero` (title, `cs2-hero__subtitle`, `h2-meta cs2-tags` with `h2-tag`, optional `cs2-hero__desc`) → `cs2-cover` → `cs2-body` (`cs2-meta cs2-grid cs2-grid--3`, then `cs2-section` with `cs2-text`, `cs2-h2` / `cs2-h3`, `cs2-lede`, `cs2-grid--2` / `--media`, `cs2-video`, `cs2-img`, `cs2-caption`, `cs2-split-group` / `cs2-split` (`--media-start`, `__media`)). `npm run check:subtitles` reads `cs2-hero__subtitle`.
+- `.is-tbd` marks content that isn't written yet: blue text (light `#2438FF`, dark `#8C9BFF`), and a blue dashed border on empty `cs2-video` boxes and placeholder images. Remove the class when the real content goes in.
+
+### Name link target (switching home-v2 to index)
+
+The "MK Lee" link in the header points to `home-v2.html`. It's written in each page's header, in these files:
+
+- `home-v2.html`, `explorations-v2.html`
+- `private-src/*.html` (5 case studies)
+- `tools/staticrypt-template.html` (login screen)
+
+Change `href="home-v2.html" class="h2-header__name"` in all of them (for example `grep -l 'href="home-v2.html" class="h2-header__name"' *.html private-src/*.html tools/*.html`), then run `npm run encrypt`. The Graphics link (`explorations-v2.html`) is in the same headers.
 
 ## Editing private pages
 
@@ -82,6 +109,16 @@ Give every text element a `t-*` class. Change color with a component class, not 
 3. Run `npm run check:password` before committing. It fails if the plaintext password is in any committable file.
 4. Check the page with `npm run dev`. Commit only the root HTML files, never `private-src/`.
 
-- Login screen: `tools/staticrypt-template.html` (uses `.password-gate*` from `style.css`).
+- Login screen: `tools/staticrypt-template.html` (v2 design, `.cs2-gate*` in `css/case-study-v2.css`).
 - Salt: `.staticrypt.json`. Keep it. A new salt logs out everyone who used "Remember me" (30 days).
 - Images in `images/` are not encrypted. Anyone with the URL can open them.
+
+### Password popup on the home pages
+
+`index.html` and `home-v2.html` load `js/private-gate.js` (one `<script type="module">` tag; it adds `css/private-gate.css` itself). Clicking a link to a private page opens a password dialog over the home page instead of navigating.
+
+- The private page list is `PRIVATE_PAGES` at the top of `js/private-gate.js`. Add a file there when you add one to `private-src/`.
+- The script fetches the encrypted page, reads `staticryptConfig` (ciphertext + salt), and checks the password with StatiCrypt's own `cryptoEngine` (`js/vendor/staticrypt-crypto-engine.js`, a verbatim copy; recopy it when StatiCrypt is upgraded). Nothing secret is stored in the code.
+- On success it opens the page with `#staticrypt_pwd=<hashed password>` (plus `&remember_me` if checked). StatiCrypt decrypts on load, and the template removes the hash from the address bar with `history.replaceState`. "Remember me" is saved by StatiCrypt itself (`staticrypt_passphrase` / `staticrypt_expiration` in localStorage, 30 days), so later clicks skip the popup.
+- New-tab clicks, external links, `file://`, and browsers without fetch/Web Crypto are not intercepted. The page's own StatiCrypt login appears instead, as it does when the URL is opened directly.
+- If you change `tools/staticrypt-template.html`, run `npm run encrypt` again.

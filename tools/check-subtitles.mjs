@@ -15,7 +15,8 @@ for (const [, page, cardSub] of cards) {
   const priv = path.join(ROOT, 'private-src', page);
   const src = fs.existsSync(priv) ? priv : path.join(ROOT, page);
   const html = fs.readFileSync(src, 'utf8');
-  const m = html.match(/<p class="cs-header__subtitle[^"]*">([^<]*)<\/p>/);
+  // v2 상세 페이지는 cs2-hero__subtitle, 옛 디자인은 cs-header__subtitle
+  const m = html.match(/<p class="(?:cs2-hero__subtitle|cs-header__subtitle)[^"]*">([^<]*)<\/p>/);
   const pageSub = m ? m[1].trim() : null;
   if (pageSub !== cardSub.trim()) {
     failed++;

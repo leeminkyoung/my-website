@@ -1,0 +1,223 @@
+/* =============================================
+   비공개 케이스 스터디 비밀번호 팝업 (js/private-gate.js가 불러온다)
+   - 상세 페이지 로그인 화면(.cs2-gate*, css/case-study-v2.css)과 같은 입력란·원형 버튼 모양.
+   - home-v2: --h2-* 테마 변수(라이트/다크)를 따른다. index: tokens.css 기본 색으로 돌아간다.
+   ============================================= */
+
+.private-gate {
+  --pg-surface: var(--h2-bg, var(--color-bg-white));
+  --pg-field:   var(--h2-surface, var(--color-bg-input));
+  --pg-text:    var(--h2-text, var(--color-text-body));
+  --pg-muted:   var(--h2-muted, var(--color-text-caption));
+  --pg-line:    var(--h2-line, var(--color-divider));
+  --pg-shadow:  var(--h2-shadow, none);
+  --pg-error:   var(--color-text-accent);
+  /* 배경 가림막: 토큰에 없는 값이라 여기서만 정의한다 */
+  --pg-scrim:   rgba(20, 20, 20, 0.45);
+
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) + 1);
+  display: flex;
+  align-items: flex-start; /* 위쪽에 고정: 오류 문구가 생겨도 패널이 위로 튀지 않고 아래로만 늘어난다 */
+  justify-content: center;
+  padding: clamp(var(--space-20), 14vh, var(--space-160)) var(--space-20) var(--space-20);
+  background: var(--pg-scrim);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:root[data-theme='dark'] .private-gate {
+  --pg-surface: var(--h2-surface);
+  --pg-field:   var(--h2-bg);
+  /* 어두운 배경에서 글자 대비를 맞추려고 강조색을 밝힌다 */
+  --pg-error:   color-mix(in srgb, var(--color-text-accent), #FFFFFF 35%);
+  --pg-scrim:   rgba(0, 0, 0, 0.6);
+}
+
+.private-gate[hidden] { display: none; }
+
+/* 열려 있는 동안 뒤 페이지는 스크롤되지 않는다.
+   html(뷰포트)에만 건다. body에 overflow를 걸면 body가 스크롤 컨테이너가 되어
+   홈의 sticky 목록(.h2-list)이 제자리를 잃고 사라진다. */
+.private-gate-open { overflow: hidden; }
+
+.private-gate__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: calc(var(--size-field) + 2 * var(--space-40));
+  margin-inline: auto;
+  padding: var(--space-40);
+  border: var(--border-thin) solid var(--pg-line);
+  border-radius: var(--radius-md);
+  background: var(--pg-surface);
+  box-shadow: var(--pg-shadow);
+  color: var(--pg-text);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.private-gate__title {
+  margin: 0;
+  padding-right: var(--space-40); /* 닫기 버튼 자리 */
+  font-size: var(--text-heading-3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+}
+
+.private-gate__desc {
+  margin: 0;
+  color: var(--pg-muted);
+  font-size: var(--text-caption-2);
+  line-height: var(--leading-body);
+}
+
+.private-gate__close {
+  position: absolute;
+  top: var(--space-24);
+  right: var(--space-24);
+  display: grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-circle);
+  background: none;
+  color: var(--pg-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+.private-gate .private-gate__close:hover { opacity: 1; color: var(--pg-text); }
+
+.private-gate__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.private-gate__field {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-field);
+  width: 100%;
+}
+
+.private-gate__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--input-padding-block) var(--space-16);
+  border: 0;
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--pg-field);
+  color: var(--pg-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+}
+
+.private-gate__input::placeholder { color: var(--pg-muted); opacity: 1; }
+
+.private-gate__input:focus-visible { outline: 2px solid var(--pg-text); outline-offset: 2px; }
+
+.private-gate__submit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: var(--border-thick) solid var(--pg-text);
+  border-radius: var(--radius-circle);
+  background: transparent;
+  color: var(--pg-text);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-default),
+              color var(--duration-fast) var(--ease-default);
+}
+
+/* home-v2의 button:hover 투명도 대신 상세 로그인 화면처럼 색을 뒤집는다 */
+.private-gate .private-gate__submit:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--pg-text);
+  color: var(--pg-surface);
+}
+
+.private-gate__submit:focus-visible,
+.private-gate__close:focus-visible,
+.private-gate__check:focus-visible { outline: 2px solid var(--pg-text); outline-offset: 3px; }
+
+.private-gate__submit:disabled { cursor: progress; }
+
+/* 확인 중: 화살표 대신 도는 원 */
+.private-gate__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  border: var(--border-thick) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-circle);
+  opacity: 0;
+}
+
+.private-gate__panel.is-busy .private-gate__submit svg { opacity: 0; }
+
+.private-gate__panel.is-busy .private-gate__spinner {
+  opacity: 1;
+  animation: private-gate-spin 0.8s linear infinite;
+}
+
+.private-gate__panel.is-busy .private-gate__input { color: var(--pg-muted); }
+
+@keyframes private-gate-spin { to { transform: rotate(360deg); } }
+
+.private-gate__remember {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-8);
+  color: var(--pg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+  cursor: pointer;
+}
+
+.private-gate__check { margin: 0; accent-color: var(--pg-text); }
+
+.private-gate__error {
+  margin: 0;
+  color: var(--pg-error);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+}
+
+.private-gate__error:empty { display: none; }
+
+/* 스크린 리더용 상태 문구 ("Checking password") */
+.private-gate__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 799px) {
+  .private-gate__panel { padding: var(--space-24); gap: var(--space-20); }
+  .private-gate__close { top: var(--space-16); right: var(--space-16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-gate__panel.is-busy .private-gate__spinner { animation-duration: 2.4s; }
+}

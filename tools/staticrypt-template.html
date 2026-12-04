@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   StatiCrypt 로그인 화면 템플릿 (npm run encrypt가 사용).
-  예전 JS 비밀번호 화면과 같은 마크업·클래스(.password-gate*)를 쓰고, 스타일은 사이트 CSS(tokens → layout → style)를 그대로 불러온다.
+  home-v2 디자인: 헤더·푸터·테마(기본 다크, localStorage 'theme')를 상세 페이지와 똑같이 쓴다.
+  스타일은 tokens → home-v2 → case-study-v2(.cs2-gate*)를 불러오고, 테마 토글·헤더 숨김은 js/site-v2.js.
   아래 script의 StatiCrypt 자리 표시자(슬래시-별표-대괄호 형태)는 빌드할 때 채워진다. 지우지 않는다.
 -->
 <html lang="en">
@@ -16,80 +17,78 @@
     <meta http-equiv="pragma" content="no-cache" />
     <title>/*[|template_title|]*/0</title>
     <link rel="icon" type="image/svg+xml" href="images/chloemklee-favicon.svg" />
+
+    <!-- 테마: 첫 페인트 전에 적용해 깜빡임을 막는다 -->
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('theme') } catch (e) {}
+        // 기본은 다크. 방문자가 토글로 고른 값이 있으면 그 값을 쓴다
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark'
+      })()
+    </script>
     <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <style>
-      /* 템플릿 전용 요소만 여기에 둔다. 값은 모두 tokens.css 변수. */
-      .password-gate__form { display: flex; flex-direction: column; gap: var(--space-24); }
-      .password-gate__remember {
-        display: flex;
-        align-items: center;
-        gap: var(--space-8);
-        font-family: var(--font-mono);
-        font-size: var(--text-caption-3);
-        color: var(--color-text-caption);
-        cursor: pointer;
-      }
-      .password-gate__remember[hidden] { display: none; }
-      .password-gate__remember input { margin: 0; accent-color: var(--color-text-body); }
-    </style>
+    <link rel="stylesheet" href="css/home-v2.css" />
+    <link rel="stylesheet" href="css/case-study-v2.css" />
   </head>
   <body>
 
-    <!-- ===== NAV ===== -->
-    <header class="nav">
-      <nav class="nav__inner l-container l-container--shell">
-        <a href="index.html" class="nav__logo">
-          <img src="images/chloemklee-favicon.svg" alt="" class="nav__logo-icon" />
-          MK Lee
-        </a>
-        <ul class="nav__links">
-          <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="explorations.html">Explorations</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
+    <!-- ===== HEADER ===== -->
+    <header class="h2-header">
+      <div class="h2-header__id">
+        <a href="home-v2.html" class="h2-header__name">MK Lee</a>
+        <span class="h2-header__role">UX Designer @Amazon Ads · GenAI &amp; Design Systems</span>
+      </div>
+      <nav class="h2-header__links" aria-label="Main">
+        <a href="explorations-v2.html">Graphics</a>
+        <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/10VtzweURw-QDAp2doY1bJI7c_Ar_SoOt/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <button class="h2-theme" type="button" aria-label="Switch to dark mode">
+          <!-- 파비콘 별. 테마가 바뀔 때마다 45° 돈다 -->
+          <svg class="h2-theme__star" viewBox="0 0 94 94" aria-hidden="true">
+            <path d="M45.79 0.76405C46.0373 -0.254689 47.4861 -0.254687 47.7335 0.764052L54.0924 26.9538C54.2522 27.6119 55.0061 27.9242 55.5845 27.5719L78.5999 13.5493C79.4951 13.0039 80.5196 14.0283 79.9741 14.9236L65.9516 37.939C65.5992 38.5173 65.9115 39.2713 66.5696 39.4311L92.7594 45.79C93.7781 46.0373 93.7781 47.4861 92.7594 47.7335L66.5696 54.0924C65.9115 54.2522 65.5992 55.0061 65.9516 55.5845L79.9741 78.5999C80.5196 79.4951 79.4951 80.5196 78.5999 79.9742L55.5845 65.9516C55.0061 65.5993 54.2522 65.9116 54.0924 66.5696L47.7335 92.7594C47.4861 93.7782 46.0373 93.7782 45.79 92.7594L39.4311 66.5696C39.2713 65.9116 38.5173 65.5993 37.939 65.9516L14.9236 79.9742C14.0283 80.5196 13.0038 79.4951 13.5493 78.5999L27.5719 55.5845C27.9242 55.0061 27.6119 54.2522 26.9538 54.0924L0.764034 47.7335C-0.254705 47.4861 -0.254702 46.0373 0.764037 45.79L26.9538 39.4311C27.6119 39.2713 27.9242 38.5173 27.5719 37.939L13.5493 14.9236C13.0038 14.0283 14.0283 13.0039 14.9236 13.5493L37.939 27.5719C38.5173 27.9242 39.2713 27.6119 39.4311 26.9538L45.79 0.76405Z" />
+          </svg>
+        </button>
       </nav>
     </header>
 
     <!-- 저장된 로그인으로 바로 열리는 경우 깜빡임을 막기 위해 처음에는 숨긴다 -->
-    <section class="password-gate" id="staticrypt_content" hidden>
-      <div class="password-gate__inner">
-        <div class="password-gate__content">
-          <h1 class="password-gate__title t-h1">This work is<br>password protected</h1>
-          <p class="password-gate__desc t-body-2">To respect confidentiality, access to this page is restricted. Please enter the password to view this work. Get in touch if you'd like more information.</p>
-          <form class="password-gate__form" id="staticrypt-form" action="#" method="post">
-            <div class="password-gate__field">
-              <input type="password" id="staticrypt-password" name="password" class="password-gate__input" placeholder="Enter password here" aria-label="Password" autocomplete="current-password" />
-              <button type="submit" class="password-gate__btn" aria-label="Submit">
+    <main>
+      <section class="cs2-gate" id="staticrypt_content" hidden>
+        <div class="cs2-gate__content">
+          <h1 class="cs2-hero__title">This work is<br>password protected</h1>
+          <p class="cs2-gate__desc">To respect confidentiality, access to this page is restricted. Please enter the password to view this work. Get in touch if you'd like more information.</p>
+          <form class="cs2-gate__form" id="staticrypt-form" action="#" method="post">
+            <div class="cs2-gate__field">
+              <input type="password" id="staticrypt-password" name="password" class="cs2-gate__input" placeholder="Enter password here" aria-label="Password" autocomplete="current-password" />
+              <button type="submit" class="cs2-gate__btn" aria-label="Submit">
                 <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M0 7H17M10 1L17 7L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
             </div>
-            <label class="password-gate__remember" id="staticrypt-remember-label" hidden>
+            <label class="cs2-gate__remember" id="staticrypt-remember-label" hidden>
               <input type="checkbox" id="staticrypt-remember" name="remember" />
               /*[|template_remember|]*/0
             </label>
           </form>
-          <p class="password-gate__error" id="staticrypt-error" role="alert" hidden>Incorrect password. Try again.</p>
+          <p class="cs2-gate__error" id="staticrypt-error" role="alert" hidden>Incorrect password. Try again.</p>
         </div>
-        <div class="password-gate__img-wrap"><img src="images/pw.jpg" alt="" class="password-gate__img" /></div>
-      </div>
-    </section>
+        <div class="cs2-gate__media"><img src="images/pw.jpg" alt="" class="cs2-gate__img" /></div>
+      </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-      <div class="footer__inner l-container l-container--shell">
-        <div class="footer__links">
-          <a href="mailto:chloe.mk.lee@gmail.com" class="footer__link t-h3">Email</a>
-          <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">Github</a>
-          <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener" class="footer__link t-h3">LinkedIn</a>
-        </div>
-        <p class="footer__copy">© MK Lee 2026 All Rights Reserved</p>
+    <footer class="h2-footer">
+      <a class="h2-footer__email" href="mailto:chloe.mk.lee@gmail.com">chloe.mk.lee@gmail.com</a>
+      <div class="h2-footer__links">
+        <a href="https://linkedin.com/in/leeminkyoung" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/leeminkyoung" target="_blank" rel="noopener">Github ↗</a>
+        <span class="h2-footer__copy">© MK Lee 2026</span>
       </div>
     </footer>
 
+    <script src="js/site-v2.js"></script>
     <script>
       // StatiCrypt가 빌드할 때 채우는 값
       const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
@@ -109,9 +108,17 @@
       const input = document.getElementById("staticrypt-password");
       const error = document.getElementById("staticrypt-error");
 
+      // 주소의 #staticrypt_pwd=<해시>(홈 비밀번호 팝업 js/private-gate.js가 붙인다) 또는
       // 저장된 로그인("Remember me")이 있으면 바로 연다. 없으면 로그인 화면을 보여준다.
       window.onload = async function () {
-        const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+        let { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+        // StatiCrypt 3.5.4는 URL 해시로 시도한 경우 { isSuccessful } 객체를 한 번 더 감싸서 돌려준다.
+        // 그대로 두면 해시가 틀려도 성공으로 보고 빈 화면이 된다.
+        if (isSuccessful && typeof isSuccessful === "object") isSuccessful = isSuccessful.isSuccessful;
+        // 해시된 비밀번호를 주소창과 방문 기록에 남기지 않는다
+        if (/staticrypt_pwd=|remember_me/.test(window.location.hash)) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
         if (!isSuccessful) {
           gate.hidden = false;
           if (isRememberEnabled) {

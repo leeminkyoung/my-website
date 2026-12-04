@@ -1,0 +1,364 @@
+/* =============================================
+   케이스 스터디 상세 v2 + StatiCrypt 로그인 화면 — home-v2 디자인
+   불러오는 순서: tokens.css → home-v2.css → case-study-v2.css
+   - 헤더·푸터·테마 색(--h2-*)·기본 타이포·모바일 헤더 숨김은 home-v2.css가 맡는다.
+   - 여기에는 상세 본문(cs2-*), 로그인 화면(cs2-gate*), 미완성 표시(.is-tbd)만 둔다.
+   - 브레이크포인트는 home-v2.css와 같다: 1100px 이하(태블릿), 799px 이하(모바일).
+   - style.css의 옛 cs-* 스타일은 쓰지 않는다.
+   ============================================= */
+
+:root,
+:root[data-theme='light'] {
+  /* 미완성 표시 파랑: #F9F8F6 위 6.41:1, #EFEEEB 위 5.87:1 */
+  --cs2-tbd:   var(--color-tag-blue);  /* #2438FF */
+  /* 로그인 오류: tokens의 강조 분홍(#E0179F)은 밝은 배경에서 4.13:1이라 AA 미달. 어둡게 한 값 5.38:1 */
+  --cs2-error: #C01287;
+}
+
+:root[data-theme='dark'] {
+  --cs2-tbd:   #8C9BFF;  /* #171615 위 7.10:1, #22211F 위 6.32:1 */
+  /* 홈 비밀번호 팝업(css/private-gate.css) 다크와 같은 값: 6.27:1 */
+  --cs2-error: color-mix(in srgb, var(--color-text-accent), #FFFFFF 35%);
+}
+
+:root {
+  --cs2-measure: 760px;                        /* 본문 글 폭 (한 줄 약 70자) */
+  --cs2-title-size: clamp(34px, 3.6vw, 54px);  /* 홈 히어로 문장과 같은 크기 */
+  --cs2-h2-size: clamp(26px, 2.5vw, 36px);     /* Graphics 인트로와 같은 크기 */
+  --cs2-h3-size: 24px;
+  --cs2-lede-size: clamp(20px, 1.9vw, 26px);   /* 부제목, Final Design 요약 문장 */
+  --cs2-small: 16px;                           /* 메타 값: 홈 목록 설명과 같은 크기 */
+  --cs2-section-space: var(--space-96);        /* 메타↔첫 섹션, 섹션↔섹션 간격 (모두 같은 값) */
+  --cs2-section-gap: var(--space-40);          /* 섹션 안 요소 사이 */
+}
+
+/* ---- 공통: 글 ---- */
+.cs2-body p,
+.cs2-hero__desc { margin: 0; max-width: var(--cs2-measure); }
+
+.cs2-hero__desc a,
+.cs2-body p a {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset-sm);
+}
+
+/* ---- Hero: 제목, 부제목, 태그, 설명 ---- */
+.cs2-hero { padding-block: var(--space-96) var(--space-64); }
+
+.cs2-hero__inner { display: flex; flex-direction: column; gap: var(--space-24); }
+
+.cs2-hero__title-group { display: flex; flex-direction: column; gap: var(--space-16); }
+
+.cs2-hero__title {
+  margin: 0;
+  max-width: 15em;
+  font-size: var(--cs2-title-size);
+  font-weight: var(--weight-medium);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.cs2-hero__subtitle {
+  margin: 0;
+  max-width: var(--cs2-measure);
+  color: var(--h2-muted);
+  font-size: var(--cs2-lede-size);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* 태그: 홈 목록의 .h2-meta / .h2-tag와 같은 값 (구분점 ·은 home-v2.css의 규칙을 그대로 쓴다) */
+.cs2-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  color: var(--h2-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* ---- 커버 ---- */
+.cs2-cover img,
+.cs2-img {
+  width: 100%;
+  height: auto;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+/* ---- 본문 ---- */
+.cs2-body { padding-block: var(--space-96) var(--space-96); }
+
+/* 메타(Team & Duration / My Role / Impact)와 같은 라벨 + 값 묶음 */
+.cs2-meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-20);
+  border-top: var(--border-thin) solid var(--h2-line);
+}
+
+.cs2-meta__label {
+  color: var(--h2-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.cs2-meta__value { font-size: var(--cs2-small); line-height: 1.5; }
+
+/* Impact 섹션: 결과가 한눈에 보이도록 카드로 묶고, 값은 본문(The Problem)과 같은 크기로 */
+.cs2-impact { gap: var(--space-24); }  /* 카드 사이는 일반 그리드보다 좁게 */
+
+.cs2-impact .cs2-meta__item {
+  gap: var(--space-16);
+  padding: var(--space-24) var(--space-24) var(--space-32);
+  border: var(--border-thin) solid var(--h2-line);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+.cs2-impact .cs2-meta__value { font-size: inherit; line-height: 1.5; }
+
+.cs2-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs2-section-gap);
+  padding-block: var(--cs2-section-space);
+}
+
+.cs2-section > * { margin: 0; }
+
+/* 섹션이 이어질 때 위아래 패딩이 겹쳐 두 배(192)가 되지 않게: 뒤 섹션의 위 패딩을 없앤다.
+   그래서 메타 → 첫 섹션, 섹션 → 섹션 간격이 모두 --cs2-section-space 하나로 같다. */
+.cs2-section:not(.cs2-section--head) + .cs2-section,
+.cs2-split-group + .cs2-section,
+.cs2-split-group + .cs2-split-group { padding-top: 0; }
+
+/* 제목만 있는 섹션: 아래 2단 묶음과 붙인다 */
+.cs2-section--head { padding-bottom: 0; }
+
+.cs2-text { display: flex; flex-direction: column; gap: var(--space-16); }
+
+.cs2-text > * { margin: 0; }
+
+.cs2-text--split { gap: var(--space-16); }
+
+.cs2-h2 {
+  margin: 0;
+  font-size: var(--cs2-h2-size);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cs2-h3 {
+  margin: 0;
+  font-size: var(--cs2-h3-size);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* 제목 바로 아래 요약 문장 (옛 디자인의 분홍 소제목) */
+.cs2-body .cs2-lede {
+  font-size: var(--cs2-lede-size);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* 열: 메타·영상·원칙 */
+.cs2-grid { display: grid; gap: var(--space-40); }
+.cs2-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs2-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs2-grid--media { gap: var(--space-20); }
+
+.cs2-grid .cs2-text p { font-size: var(--cs2-small); }
+
+/* 영상 자리 */
+.cs2-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+/* 이미지 캡션: 이미지에 붙인다 */
+.cs2-caption {
+  margin-top: calc(var(--space-24) * -1);
+  color: var(--h2-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 텍스트 + 이미지 2단. HTML 순서 = 모바일 쌓임 순서. 이미지는 기본 오른쪽, --media-start면 왼쪽 */
+.cs2-split-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-80);
+  padding-block: var(--cs2-section-space);
+}
+
+.cs2-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-64);
+}
+
+.cs2-split__media { order: 1; }
+.cs2-split--media-start .cs2-split__media { order: -1; }
+
+/* split 본문은 일반 본문(The Problem 등)과 같은 크기 */
+
+/* ---- 미완성 표시: 아직 채우지 않은 글과 빈 영상·이미지 자리 ---- */
+.is-tbd { color: var(--cs2-tbd); }
+
+.cs2-video.is-tbd,
+img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
+
+/* ---- StatiCrypt 로그인 화면 (tools/staticrypt-template.html) ---- */
+.cs2-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+  align-items: start;  /* 오류 문구가 생겨도 사진이 움직이지 않게 */
+  gap: var(--space-80);
+  padding-block: var(--space-96) var(--space-160);
+}
+
+.cs2-gate[hidden] { display: none; }
+
+.cs2-gate__content { display: flex; flex-direction: column; gap: var(--space-24); }
+
+.cs2-gate__desc { margin: 0; max-width: 34em; color: var(--h2-muted); }
+
+.cs2-gate__form { display: flex; flex-direction: column; gap: var(--space-16); }
+
+.cs2-gate__field {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-field);
+  width: 100%;
+  max-width: var(--size-field);
+}
+
+.cs2-gate__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--input-padding-block) var(--space-16);
+  border: 0;
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--h2-surface);
+  color: var(--h2-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+}
+
+.cs2-gate__input::placeholder { color: var(--h2-muted); opacity: 1; }
+
+.cs2-gate__input:focus-visible { outline: 2px solid var(--h2-text); outline-offset: 2px; }
+
+.cs2-gate__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: var(--border-thick) solid var(--h2-text);
+  border-radius: var(--radius-circle);
+  background: transparent;
+  color: var(--h2-text);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-default),
+              color var(--duration-fast) var(--ease-default);
+}
+
+/* home-v2의 button:hover 투명도 대신 홈 팝업처럼 색을 뒤집는다 */
+.cs2-gate .cs2-gate__btn:hover { opacity: 1; background: var(--h2-text); color: var(--h2-bg); }
+
+.cs2-gate__remember {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-8);
+  color: var(--h2-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+  cursor: pointer;
+}
+
+.cs2-gate__remember[hidden] { display: none; }
+
+.cs2-gate__remember input { margin: 0; accent-color: var(--h2-text); }
+
+.cs2-gate__error {
+  margin: 0;
+  color: var(--cs2-error);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption-3);
+}
+
+.cs2-gate__error[hidden] { display: none; }
+
+.cs2-gate__img {
+  width: 100%;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+  filter: grayscale(100%);
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1100px) {
+  .cs2-grid--3 { grid-template-columns: minmax(0, 1fr); }
+  .cs2-split { gap: var(--space-32); }
+  .cs2-split-group { gap: var(--space-64); }
+  .cs2-gate { gap: var(--space-48); }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 799px) {
+  :root {
+    --cs2-title-size: clamp(30px, 8vw, 40px);
+    --cs2-h2-size: clamp(24px, 6.4vw, 28px);
+    --cs2-h3-size: 20px;
+    --cs2-lede-size: 18px;
+    --cs2-section-space: var(--space-48);
+    --cs2-section-gap: var(--space-24);
+  }
+
+  .cs2-hero { padding-block: var(--space-48) var(--space-40); }
+  .cs2-hero__title-group { gap: var(--space-8); }
+  .cs2-body { padding-block: var(--space-64); }
+
+  .cs2-grid--2,
+  .cs2-split { grid-template-columns: minmax(0, 1fr); }
+
+  .cs2-grid { gap: var(--space-32); }
+  .cs2-grid--media { gap: var(--space-16); }
+
+  .cs2-split__media,
+  .cs2-split--media-start .cs2-split__media { order: 0; }
+
+  .cs2-split-group { gap: var(--space-48); }
+  .cs2-caption { margin-top: calc(var(--space-8) * -1); }
+
+  .cs2-gate {
+    grid-template-columns: 1fr;
+    gap: var(--space-40);
+    padding-block: var(--space-48) var(--space-96);
+  }
+
+  .cs2-gate__media { width: min(240px, 70%); }
+}
