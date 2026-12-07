@@ -1,35 +1,28 @@
-/* =============================================
-   Case study pages and the StatiCrypt login page.
-   Load order: tokens.css, home-v2.css, case-study-v2.css. Header, footer, theme
-   colors, and base type come from home-v2.css. Breakpoints: 1100px, 799px.
-   ============================================= */
-
 :root,
 :root[data-theme='light'] {
-  /* Placeholder marker color (AA on light surfaces) */
-  --cs2-tbd:   var(--color-tag-blue);  /* #2438FF */
-  /* Login error: darker accent for AA contrast on light backgrounds */
+
+  --cs2-tbd:   var(--color-tag-blue);
+
   --cs2-error: #C01287;
 }
 
 :root[data-theme='dark'] {
-  --cs2-tbd:   #8C9BFF;  /* AA on dark surfaces */
-  /* Matches the dark password dialog in private-gate.css */
+  --cs2-tbd:   #8C9BFF;
+
   --cs2-error: color-mix(in srgb, var(--color-text-accent), #FFFFFF 35%);
 }
 
 :root {
-  --cs2-measure: 760px;                        /* Body measure (~70 characters) */
-  --cs2-title-size: clamp(34px, 3.6vw, 54px);  /* Matches home hero */
-  --cs2-h2-size: clamp(26px, 2.5vw, 36px);     /* Matches graphics intro */
+  --cs2-measure: 760px;
+  --cs2-title-size: clamp(34px, 3.6vw, 54px);
+  --cs2-h2-size: clamp(26px, 2.5vw, 36px);
   --cs2-h3-size: 24px;
-  --cs2-lede-size: clamp(20px, 1.9vw, 26px);   /* Subtitle and lede */
-  --cs2-small: 16px;                           /* Meta values */
-  --cs2-section-space: var(--space-96);        /* Space between sections */
-  --cs2-section-gap: var(--space-40);          /* Gap within a section */
+  --cs2-lede-size: clamp(20px, 1.9vw, 26px);
+  --cs2-small: 16px;
+  --cs2-section-space: var(--space-96);
+  --cs2-section-gap: var(--space-40);
 }
 
-/* ---- Shared: text ---- */
 .cs2-body p,
 .cs2-hero__desc { margin: 0; max-width: var(--cs2-measure); }
 
@@ -39,7 +32,6 @@
   text-underline-offset: var(--underline-offset-sm);
 }
 
-/* ---- Hero: title, subtitle, tags, description ---- */
 .cs2-hero { padding-block: var(--space-96) var(--space-64); }
 
 .cs2-hero__inner { display: flex; flex-direction: column; gap: var(--space-24); }
@@ -48,7 +40,7 @@
 
 .cs2-hero__title {
   margin: 0;
-  /* No max width: one line on desktop, wraps on narrow screens */
+
   font-size: var(--cs2-title-size);
   font-weight: var(--weight-medium);
   line-height: 1.05;
@@ -64,7 +56,6 @@
   letter-spacing: -0.02em;
 }
 
-/* Tags: same as .h2-meta / .h2-tag; dot separators come from home-v2.css */
 .cs2-tags {
   display: flex;
   flex-wrap: wrap;
@@ -78,7 +69,6 @@
   text-transform: uppercase;
 }
 
-/* ---- Cover ---- */
 .cs2-cover img,
 .cs2-cover video,
 .cs2-img {
@@ -90,10 +80,8 @@
   background: var(--h2-surface);
 }
 
-/* ---- Body ---- */
 .cs2-body { padding-block: var(--space-96) var(--space-96); }
 
-/* Label + value pairs (meta) */
 .cs2-meta__item {
   display: flex;
   flex-direction: column;
@@ -102,7 +90,6 @@
   border-top: var(--border-thin) solid var(--h2-line);
 }
 
-/* Multi-item values: small gap between items */
 .cs2-meta__value--list { display: flex; flex-direction: column; gap: var(--space-8); }
 
 .cs2-meta__label {
@@ -116,7 +103,6 @@
 
 .cs2-meta__value { font-size: var(--cs2-small); line-height: 1.5; }
 
-/* Impact section: grouped as a card, values at body size */
 .cs2-section {
   display: flex;
   flex-direction: column;
@@ -126,12 +112,10 @@
 
 .cs2-section > * { margin: 0; }
 
-/* Drop top padding on consecutive sections so spacing stays a single --cs2-section-space. */
 .cs2-section:not(.cs2-section--head) + .cs2-section,
 .cs2-split-group + .cs2-section,
 .cs2-split-group + .cs2-split-group { padding-top: 0; }
 
-/* Title-only section: joins the split group below */
 .cs2-section--head { padding-bottom: 0; }
 
 .cs2-text { display: flex; flex-direction: column; gap: var(--space-16); }
@@ -156,14 +140,12 @@
   letter-spacing: -0.02em;
 }
 
-/* Lede directly below a section title */
 .cs2-body .cs2-lede {
   font-size: var(--cs2-lede-size);
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
-/* Columns: meta, video, principles */
 .cs2-grid { display: grid; gap: var(--space-40); }
 .cs2-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cs2-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -171,7 +153,6 @@
 
 .cs2-grid .cs2-text p { font-size: var(--cs2-small); }
 
-/* Video slot */
 .cs2-video {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -180,7 +161,6 @@
   background: var(--h2-surface);
 }
 
-/* Image caption, attached to the image */
 .cs2-caption {
   margin-top: calc(var(--space-24) * -1);
   color: var(--h2-muted);
@@ -188,7 +168,6 @@
   line-height: 1.5;
 }
 
-/* Text + media split. Source order is mobile order; media right by default, left with --media-start */
 .cs2-split-group {
   display: flex;
   flex-direction: column;
@@ -206,19 +185,15 @@
 .cs2-split__media { order: 1; }
 .cs2-split--media-start .cs2-split__media { order: -1; }
 
-/* Split body text matches regular body size */
-
-/* ---- Placeholder marker for unfinished text and media ---- */
 .is-tbd { color: var(--cs2-tbd); }
 
 .cs2-video.is-tbd,
 img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
 
-/* ---- StatiCrypt login page (tools/staticrypt-template.html) ---- */
 .cs2-gate {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
-  align-items: start;  /* Keep the image fixed when an error appears */
+  align-items: start;
   gap: var(--space-80);
   padding-block: var(--space-96) var(--space-160);
 }
@@ -273,7 +248,6 @@ img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
               color var(--duration-fast) var(--ease-default);
 }
 
-/* Invert colors on hover (overrides home-v2 button:hover opacity) */
 .cs2-gate .cs2-gate__btn:hover { opacity: 1; background: var(--h2-text); color: var(--h2-bg); }
 
 .cs2-gate__remember {
@@ -308,7 +282,6 @@ img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
   filter: grayscale(100%);
 }
 
-/* ---- Tablet ---- */
 @media (max-width: 1100px) {
   .cs2-grid--3 { grid-template-columns: minmax(0, 1fr); }
   .cs2-split { gap: var(--space-32); }
@@ -316,7 +289,6 @@ img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
   .cs2-gate { gap: var(--space-48); }
 }
 
-/* ---- Mobile ---- */
 @media (max-width: 799px) {
   :root {
     --cs2-title-size: clamp(30px, 8vw, 40px);
