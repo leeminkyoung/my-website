@@ -1,0 +1,234 @@
+/* =============================================
+   Design tokens
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400&display=swap');
+
+:root {
+
+  /* ---- Font families ---- */
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  /* ---- Font weights ---- */
+  --weight-bold:    700;
+  --weight-medium:  500;
+  --weight-regular: 400;
+
+  /* ---- Type scale (desktop 1280+) ---- */
+  --text-heading-1:   50px;
+  --text-heading-2:   40px;
+  --text-heading-3:   32px;
+  --text-link-1:      20px;
+  --text-link-2:      20px;
+  --text-body-1:      20px;
+  --text-body-2:      20px;
+  --text-caption-2:   16px;
+  --text-caption-3:   16px;
+
+  /* ---- Line height ---- */
+  --leading-heading:  1.3;
+  --leading-body:     1.5;
+  --leading-caption:  1.3;
+
+  /* ---- Letter spacing ---- */
+  --tracking-default: 0em;
+
+  /* ---- Paragraph spacing ---- */
+  --paragraph-heading-1: 16px;
+  --paragraph-heading-2: 12px;
+  --paragraph-heading-3: 10px;
+  --paragraph-body:       0px;
+  --paragraph-caption:    0px;
+
+  /* ---- Background ---- */
+  --color-bg-salmon: #FFF7F2;
+  --color-bg-white:  #FFFFFF;
+
+  /* ---- Text ---- */
+  --color-text-body:    #333333;
+  --color-text-caption: #6C6C6C;
+
+  /* ---- Dividers ---- */
+  --color-divider: #B3B3B3;
+  --color-border-img: #DEDEDE;
+
+  /* ---- Tag colors ---- */
+  --color-tag-blue:   #2438FF;
+  --color-tag-pink:   #E0179F;
+  --color-tag-olive:  #8B7300;
+  --color-tag-purple: #B000FF;
+
+  /* ---- Nav ---- */
+  --text-nav: 20px;
+  --color-nav-salmon: #FFF7F2;
+  --color-nav-white: linear-gradient(135deg, rgba(255,255,255,0.60) 40%, rgba(255,255,255,0.24) 100%);
+
+  /* ---- Spacing scale ---- */
+  --space-8:    8px;
+  --space-16:  16px;
+  --space-20:  20px;
+  --space-24:  24px;
+  --space-32:  32px;
+  --space-40:  40px;
+  --space-48:  48px;
+  --space-64:  64px;
+  --space-80:  80px;
+  --space-96:  96px;
+  --space-100: 100px;
+  --space-120: 120px;
+  --space-160: 160px;
+  --space-180: 180px;
+
+  /* ---- Layout: page container ---- */
+  --content-max: 960px;              /* Max content width */
+  --page-gutter: var(--space-160);   /* Horizontal page padding */
+
+  /* ---- Layout: stack / grid ---- */
+  --stack-gap:        var(--space-16);  /* Heading to body */
+  --stack-gap-header: var(--space-20);  /* Between header elements */
+  --grid-gap:         var(--space-40);  /* Column gap (e.g. meta info) */
+  --media-gap:        var(--space-20);  /* Side-by-side media */
+
+  /* ---- Layout: sections ---- */
+  --section-space: var(--space-120);  /* Vertical section padding */
+  --section-gap:   var(--space-48);   /* Gap between section children */
+
+  /* ---- Layout: text + media split ---- */
+  --split-gap:         var(--space-64);  /* Text to media */
+  --split-text-gap:    var(--space-24);  /* Heading to body within a split */
+  --split-row-gap:     var(--space-80);  /* Between split rows */
+  --split-group-space: var(--space-80);  /* Vertical padding around a split group */
+
+  /* ---- Layout: case study ---- */
+  /* Top offset for the first content block on every page (includes fixed nav) */
+  --page-top:         calc(var(--nav-height) + var(--space-80));  /* 136 */
+  --cs-cover-top:     var(--space-40);
+  --cs-cover-bottom:  var(--space-80);
+
+  /* ---- Layout: site shell (nav, home, about, explorations, footer) ----
+     Shell: max 1200, padding 40/32/20. Case study body (l-container): 960, padding 160/100/20. */
+  --shell-max:    1200px;
+  --shell-gutter: var(--space-40);
+
+  /* ---- Nav ---- */
+  --nav-height:        56px;   /* Fixed nav height (desktop/tablet) */
+  --nav-offset-mobile: 88px;   /* Mobile home hero top offset */
+  --nav-blur:          8px;
+  --size-nav-icon:     28px;
+
+  /* ---- Component sizes ---- */
+  --size-aside-media: 420px;   /* About photo, password screen image */
+  --size-field:       480px;   /* Password field width */
+  --size-control:     40px;    /* Circular button */
+
+  /* ---- Component padding (component-specific, outside the spacing scale) ---- */
+  --tag-padding-block:   3px;
+  --tag-padding-inline:  10px;
+  --input-padding-block: 10px;
+
+  /* ---- Component gaps (outside the spacing scale) ---- */
+  --gap-tag:            6px;   /* Tag list (cards, case study header) */
+  --gap-title-subtitle: 4px;   /* Title to subtitle (home cards, case study header) */
+  --gap-field:          12px;  /* Password field to button */
+  --gap-interests:      12px;  /* About interests list */
+  --gap-interest-item:  4px;   /* Mobile about interest title to text */
+  --gap-nav-logo-mobile: 4px;  /* Mobile nav logo icon to name */
+  --resume-arrow-offset: 2px;  /* Resume link arrow gap and hover shift */
+
+  /* ---- Color: surfaces / placeholders ---- */
+  --color-bg-placeholder: #F0F0F0;  /* Card image loading background */
+  --color-bg-video:       #E0EFFF;  /* Video placeholder */
+  --color-bg-input:       #E8E8E8;
+  --color-text-accent:    var(--color-tag-pink);  /* Accent subheadings, error messages */
+
+  /* ---- Radius ---- */
+  --radius-sm:     4px;
+  --radius-md:     8px;
+  --radius-pill:   100px;
+  --radius-circle: 50%;
+
+  /* ---- Border widths ---- */
+  --border-hairline: 0.75px;  /* Image borders, meta dividers */
+  --border-thin:     1px;     /* Tags, footer divider */
+  --border-thick:    2px;     /* Circular button */
+
+  /* ---- Underline ---- */
+  --underline-offset-sm: 3px;
+  --underline-offset-lg: 4px;
+
+  /* ---- Shadows ---- */
+  /* None in use; add as --shadow-* when needed. */
+
+  /* ---- Layers (z-index) ---- */
+  --z-nav: 100;
+
+  /* ---- Interaction ---- */
+  --opacity-hover:   0.5;
+  --opacity-pressed: 0.2;
+  --duration-fast:   0.15s;  /* Link hover */
+  --duration-base:   0.2s;   /* Card hover */
+  --duration-slow:   0.3s;   /* Nav hide, image zoom */
+  --ease-default:    ease;
+}
+
+/* ---- Tablet (800–1279px) ---- */
+@media (max-width: 1279px) {
+  :root {
+    --text-heading-1:   48px;
+    --text-heading-2:   36px;
+    --text-heading-3:   30px;
+    --text-body-1:      18px;
+    --text-body-2:      18px;
+    --text-link-1:      20px;
+    --text-link-2:      20px;
+    --text-caption-2:   14px;
+    --text-caption-3:   14px;
+
+    --paragraph-heading-1: 14px;
+    --paragraph-heading-2:  8px;
+    --paragraph-heading-3:  8px;
+
+    --page-gutter:       var(--space-100);
+    --section-space:     var(--space-96);
+    --section-gap:       var(--space-40);
+    --split-gap:         var(--space-32);
+    --split-text-gap:    var(--space-16);
+    --split-row-gap:     var(--space-64);
+    --split-group-space: var(--space-96);
+
+    --shell-gutter:      var(--space-32);
+  }
+}
+
+/* ---- Mobile (0–799px) ---- */
+@media (max-width: 799px) {
+  :root {
+    --text-heading-1:   40px;
+    --text-heading-2:   30px;
+    --text-heading-3:   24px;
+    --text-body-1:      16px;
+    --text-body-2:      16px;
+    --text-link-1:      20px;
+    --text-link-2:      20px;
+    --text-caption-2:   14px;
+    --text-caption-3:   14px;
+
+    --paragraph-heading-1: 10px;
+    --paragraph-heading-2:  8px;
+    --paragraph-heading-3:  6px;
+
+    --page-gutter:       var(--space-20);
+    --section-space:     var(--space-80);
+    --section-gap:       var(--space-24);
+    --split-gap:         var(--space-32);
+    --split-text-gap:    var(--space-16);
+    --split-row-gap:     var(--space-64);
+    --split-group-space: var(--space-80);
+
+    --page-top:         calc(var(--nav-offset-mobile) + var(--space-80));  /* 168, matches mobile home hero */
+    --cs-cover-bottom:  var(--space-48);
+
+    --shell-gutter:     var(--space-20);
+  }
+}

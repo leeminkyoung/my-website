@@ -1,0 +1,55 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# Figma-generated files
+images/figma/
+generated/
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Private page sources (plaintext). Never commit; `npm run encrypt` writes the encrypted copies.
+private-src/
+
+# Source media that must not be published (files in images/ are public)
+images/A3C Threads/A3C Threads main.png
+images/A3C Threads/*.mov
+
+# Local-only development files (not needed to serve the site)
+.env.example
+.staticrypt.json
+.vscode/
+DESIGN-SYSTEM.md
+README.md
+package.json
+package-lock.json
+tsconfig.json
+tools/
+public/
+js/main.js
+css/style.css
+css/layout.css
+.claude/
+Figma Screens/

@@ -1,0 +1,574 @@
+/* =============================================
+   Home page: hero, work list, light/dark themes.
+   Uses font, spacing, and interaction tokens from tokens.css; colors are per theme.
+   ============================================= */
+
+:root,
+:root[data-theme='light'] {
+  --h2-bg:      #F9F8F6;
+  --h2-surface: #EFEEEB;
+  --h2-text:    #141414;
+  --h2-muted:   #5A5855;  /* 6.7:1 contrast on background */
+  --h2-line:    #DCDAD6;
+  --h2-img-border: var(--color-border-img);  /* #DEDEDE */
+  --h2-chip-bg: #EDECEA;
+  --h2-chip-text: #5F5F5F;
+  --h2-chip-key: #2F6A07;
+  --h2-chip-key-bg: #E5EADE;
+  --h2-shadow:  0 18px 40px rgba(0, 0, 0, 0.14);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --h2-bg:      #171615;
+  --h2-surface: #22211F;
+  --h2-text:    #F2F1EE;
+  --h2-muted:   #ADABA6;  /* 7.9:1 contrast on background */
+  --h2-line:    #34322F;
+  --h2-img-border: #3A3835;
+  --h2-chip-bg: #252423;
+  --h2-chip-text: #9A9893;
+  --h2-chip-key: #B5EA7A;
+  --h2-chip-key-bg: #2A2F21;
+  --h2-shadow:  0 18px 40px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--h2-bg);
+  color: var(--h2-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-slow) var(--ease-default),
+              color var(--duration-slow) var(--ease-default);
+}
+
+img { display: block; max-width: 100%; }
+
+/* Translucent selection so descenders (g, y) stay visible where lines overlap */
+::selection { background: rgba(120, 140, 255, 0.35); color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+a:hover,
+button:hover { opacity: var(--opacity-hover); }
+
+a,
+button { transition: opacity var(--duration-fast) var(--ease-default); }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+main,
+.h2-header,
+.h2-footer {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-64);
+}
+
+/* ---- Header ---- */
+.h2-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-16);
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-block: var(--space-32);
+}
+
+.h2-header__id {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.h2-header__name {
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.035em;  /* Matches hero tracking */
+  white-space: nowrap;
+}
+
+/* Shared size for role text and project titles */
+:root { --h2-role-size: var(--text-body-2); }
+
+.h2-header__role { color: var(--h2-muted); font-size: var(--h2-role-size); white-space: nowrap; }
+
+.h2-header__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  white-space: nowrap;
+}
+
+.h2-theme {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.h2-theme svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  transition: transform var(--duration-slow) var(--ease-default);
+}
+
+:root[data-theme='light'] .h2-theme svg { transform: rotate(45deg); }
+
+/* ---- Hero ---- */
+.h2-hero {
+  display: grid;
+  /* Size the text column to its content so the photo stays beside it on wide screens */
+  grid-template-columns: minmax(0, max-content) minmax(220px, 340px);
+  justify-content: start;
+  align-items: center;
+  gap: var(--space-80);
+  padding-block: calc(var(--space-80) + var(--space-8)) calc(var(--space-120) + var(--space-32));  /* 88 / 152 */
+}
+
+.h2-hero__text {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 54px);
+  font-weight: var(--weight-medium);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 15em;  /* Scales with font size to keep line breaks consistent across widths */
+}
+
+
+/* Hero photo: circular, same border as other home images */
+.h2-portrait {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-circle);
+  background: var(--h2-surface);
+}
+
+.h2-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+/* ---- Work ---- */
+.h2-work {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);  /* Text 2 : media 3 */
+  gap: var(--space-64);
+  padding-bottom: var(--space-160);
+}
+
+/* Pinned to the column bottom, sticks 40px above the viewport bottom while scrolling */
+.h2-list {
+  position: sticky;
+  bottom: var(--space-40);
+  align-self: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-thin) solid var(--h2-line);
+  /* Never taller than the viewport: on short screens the list scrolls inside itself
+     instead of pushing the expanded item off the top of the screen. */
+  max-height: calc(100dvh - var(--space-40) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.h2-list__item { border-bottom: var(--border-thin) solid var(--h2-line); }
+
+.h2-list__title {
+  display: flex;
+  gap: var(--space-16);
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--h2-muted);
+  font: inherit;
+  font-size: var(--h2-role-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.h2-list__item.is-active .h2-list__title { color: var(--h2-text); }
+
+/* Index uses the title color and brightens with it when expanded */
+.h2-num { color: inherit; font-variant-numeric: tabular-nums; }
+
+/* Expand: grid-template-rows 0fr to 1fr */
+.h2-list__detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-default);
+}
+
+.h2-list__detail > div { overflow: hidden; }
+
+.h2-list__item.is-active .h2-list__detail { grid-template-rows: 1fr; }
+
+/* Align with the title, after the fixed-width index column */
+.h2-num { flex: 0 0 var(--h2-num-w); }
+
+.h2-list { --h2-num-w: 36px; }
+
+.h2-list__detail > div { padding-left: calc(var(--h2-num-w) + var(--space-16)); }
+
+.h2-list__detail p {
+  margin-block: var(--space-8) 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Highlight chips: outcome (first, green) and key topics.
+   Filled, borderless, small radius to read differently from the outlined View button.
+   All color pairs meet WCAG AA (4.5:1). */
+.h2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h2-chip {
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--h2-chip-bg);
+  color: var(--h2-chip-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.h2-chip--key {
+  background: var(--h2-chip-key-bg);
+  color: var(--h2-chip-key);
+  font-weight: var(--weight-medium);
+}
+
+/* Keep divider and spacing for projects without a View button */
+.h2-list__detail > div > :last-child:not(.h2-btn) { margin-bottom: var(--space-20); }
+
+/* Company and tags as one line of text, separated by dots */
+.h2-list__detail .h2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  color: var(--h2-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Separator attaches to the preceding item so wrapped lines never start with a dot */
+.h2-meta > span:not(:last-child)::after { content: '·'; margin-inline: 0.6em; }
+
+.h2-btn {
+  display: inline-block;
+  margin-block: var(--space-20);
+  padding: 6px 18px;
+  border: var(--border-thin) solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+/* Password-protected projects: lock icon before View */
+.h2-btn--locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.h2-btn__lock { flex: none; }
+
+/* Visually hidden, screen reader only */
+.h2-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.h2-media { display: grid; gap: var(--space-40); }
+
+.h2-shot {
+  display: block;
+  overflow: hidden;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+.h2-shot:hover { opacity: 1; }
+
+.h2-shot img,
+.h2-shot video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-default);
+}
+
+.h2-shot:hover img,
+.h2-shot:hover video { transform: scale(1.02); }
+
+/* Images much wider than 4:3: show uncropped and fill the remaining space with --shot-bg. */
+.h2-shot img.h2-shot__img--contain,
+.h2-shot video.h2-shot__img--contain {
+  object-fit: contain;
+  background: var(--shot-bg, var(--h2-surface));
+}
+
+/* Hidden on desktop; the left list carries the description */
+.h2-shot__caption { display: none; }
+
+/* ---- About ---- */
+.h2-about {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);  /* Text 2 : media 3 */
+  gap: var(--space-64);
+  padding-bottom: var(--space-160);
+}
+
+/* No photo; aligns with the work media column */
+.h2-about__text { grid-column: 2; max-width: 640px; }
+
+.h2-about__text p { margin: 0 0 var(--space-20); }
+
+/* Inline links are underlined */
+.h2-inline-link {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset-sm);
+  white-space: nowrap;
+}
+
+.h2-inline-link:hover { opacity: var(--opacity-hover); }
+
+/* Interests: emoji list below the intro */
+.h2-about__text .h2-about__lead { margin-bottom: var(--space-8); }
+
+.h2-interests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-20);
+  padding: 0;
+  list-style: none;
+}
+
+.h2-interests li { display: flex; }  /* Wrapped text stays aligned to the right of the emoji */
+
+.h2-interests__icon { flex: none; margin-right: var(--space-8); }
+
+/* ---- Footer ---- */
+.h2-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-32);
+  padding-block: var(--space-64);
+  border-top: var(--border-thin) solid var(--h2-line);
+}
+
+.h2-footer__email {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+.h2-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  color: var(--h2-muted);
+  font-size: var(--text-caption-2);
+}
+
+/* ---- Graphics page ---- */
+/* Intro text only, single column */
+.h2-hero--solo { grid-template-columns: minmax(0, 960px); }
+
+/* One step smaller than the home intro */
+.h2-hero--solo .h2-hero__text {
+  max-width: none;  /* Remove the hero 15em limit and use the full column width */
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Gallery: three columns with images assigned per column so reordering doesn't shift others */
+.h2-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-16);
+  padding-bottom: var(--space-160);
+}
+
+.h2-gallery__col { display: grid; gap: var(--space-16); }
+
+.h2-gallery img {
+  width: 100%;
+  border: var(--border-thin) solid var(--h2-img-border);
+  border-radius: var(--radius-md);
+  background: var(--h2-surface);
+}
+
+/* Current page in the menu: muted color instead of underline */
+.h2-header__links a[aria-current='page'] { color: var(--h2-muted); }
+
+/* ---- Mobile/tablet nav: sticky, hides on scroll down and reappears on scroll up ---- */
+/* Includes touch devices wider than 1100px (e.g. iPad landscape). Keep in sync with the JS query. */
+@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
+  .h2-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    /* Translucent blurred background using the theme color.
+       85% keeps muted text at AA contrast (4.7:1) over dark images. */
+    background: color-mix(in srgb, var(--h2-bg) 85%, transparent);
+    -webkit-backdrop-filter: blur(calc(var(--nav-blur) * 2));
+    backdrop-filter: blur(calc(var(--nav-blur) * 2));
+    transition: transform var(--duration-slow) var(--ease-default),
+                background-color var(--duration-slow) var(--ease-default);
+  }
+
+  .h2-header.is-hidden { transform: translateY(-100%); }
+
+  .h2-list { max-height: calc(100dvh - var(--space-40) * 2 - var(--space-96)); }
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1100px) {
+
+  main,
+  .h2-header,
+  .h2-footer { padding-inline: var(--space-40); }
+
+  :root { --h2-role-size: 16px; }
+
+  .h2-hero { gap: var(--space-48); }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 799px) {
+  .h2-gallery { grid-template-columns: 1fr; padding-bottom: var(--space-96); }
+
+  .h2-hero--solo .h2-hero__text { font-size: clamp(22px, 6vw, 26px); }
+
+  main,
+  .h2-header,
+  .h2-footer { padding-inline: var(--space-20); }
+
+  .h2-header { padding-block: var(--space-20); }
+
+  .h2-header__id { flex-direction: column; gap: 2px; }
+
+  :root { --h2-role-size: clamp(12px, 3.6vw, 14px); }
+
+  /* Mobile: menu always wraps below the name */
+  .h2-header__links { flex-basis: 100%; gap: var(--space-16); font-size: 16px; }
+
+  .h2-hero {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-48) var(--space-96);
+  }
+
+  .h2-hero__text { font-size: clamp(26px, 7vw, 34px); }
+
+  .h2-portrait { width: min(200px, 55%); order: -1; }  /* Mobile: photo before the intro */
+
+  .h2-work,
+  .h2-about { grid-template-columns: 1fr; padding-bottom: var(--space-96); }
+
+  .h2-about__text { grid-column: auto; }
+
+  .h2-list { display: none; }
+
+  /* Mobile: title and description before the image */
+  .h2-shot { display: flex; flex-direction: column; background: none; border: 0; border-radius: 0; }
+
+  .h2-shot__caption { order: -1; }
+
+  .h2-shot img,
+  .h2-shot video {
+    border: var(--border-thin) solid var(--h2-img-border);
+    border-radius: var(--radius-md);
+    background: var(--h2-surface);
+  }
+
+  /* Mobile caption: title, description, highlights, then image */
+  .h2-shot__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-bottom: var(--space-16);
+  }
+
+  .h2-shot__title { font-size: 18px; line-height: 1.35; }  /* One step above the description */
+
+  .h2-shot__title .h2-num { margin-right: var(--space-8); }
+
+  .h2-shot__desc { font-size: 16px; line-height: 1.45; }
+
+  .h2-shot__chips { margin: 0; }
+
+  /* The whole caption is the link; the button is visual only */
+  .h2-shot__btn { align-self: flex-start; margin-block: var(--space-8) 0; }
+
+  .h2-footer { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after { transition: none !important; }
+}
+
+/* ---- Header wrap ----
+   Below ~910px, where name, role, and menu don't fit on one line:
+   row 1 is name + menu, row 2 is role. Placed last to override the mobile rules above. */
+@media (max-width: 919px) {
+  .h2-header { row-gap: var(--space-8); }
+  .h2-header__id { display: contents; }
+  .h2-header__name { order: 1; }
+  .h2-header__links { order: 2; flex-basis: auto; }
+  .h2-header__role { order: 3; flex-basis: 100%; white-space: normal; }
+}
+
+/* Narrow phones: reduce the minimum gap so name and menu fit on one line */
+@media (max-width: 479px) {
+  .h2-header { column-gap: var(--space-8); }
+}
