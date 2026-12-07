@@ -224,7 +224,7 @@ img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
   background: var(--h2-surface);
   color: var(--h2-text);
   font-family: var(--font-mono);
-  font-size: var(--text-caption-3);
+  font-size: max(16px, var(--text-caption-3));
 }
 
 .cs2-gate__input::placeholder { color: var(--h2-muted); opacity: 1; }
@@ -248,7 +248,9 @@ img.is-tbd { border: var(--border-thick) dashed var(--cs2-tbd); }
               color var(--duration-fast) var(--ease-default);
 }
 
-.cs2-gate .cs2-gate__btn:hover { opacity: 1; background: var(--h2-text); color: var(--h2-bg); }
+@media (hover: hover) and (pointer: fine) {
+  .cs2-gate .cs2-gate__btn:hover { opacity: 1; background: var(--h2-text); color: var(--h2-bg); }
+}
 
 .cs2-gate__remember {
   display: inline-flex;

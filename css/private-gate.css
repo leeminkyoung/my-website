@@ -84,7 +84,9 @@
   transition: color var(--duration-fast) var(--ease-default);
 }
 
-.private-gate .private-gate__close:hover { opacity: 1; color: var(--pg-text); }
+@media (hover: hover) and (pointer: fine) {
+  .private-gate .private-gate__close:hover { opacity: 1; color: var(--pg-text); }
+}
 
 .private-gate__form {
   display: flex;
@@ -109,7 +111,7 @@
   background: var(--pg-field);
   color: var(--pg-text);
   font-family: var(--font-mono);
-  font-size: var(--text-caption-3);
+  font-size: max(16px, var(--text-caption-3));
 }
 
 .private-gate__input::placeholder { color: var(--pg-muted); opacity: 1; }
@@ -134,10 +136,12 @@
               color var(--duration-fast) var(--ease-default);
 }
 
-.private-gate .private-gate__submit:hover:not(:disabled) {
-  opacity: 1;
-  background: var(--pg-text);
-  color: var(--pg-surface);
+@media (hover: hover) and (pointer: fine) {
+  .private-gate .private-gate__submit:hover:not(:disabled) {
+    opacity: 1;
+    background: var(--pg-text);
+    color: var(--pg-surface);
+  }
 }
 
 .private-gate__submit:focus-visible,

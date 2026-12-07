@@ -53,8 +53,10 @@ img { display: block; max-width: 100%; }
 
 a { color: inherit; text-decoration: none; }
 
-a:hover,
-button:hover { opacity: var(--opacity-hover); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover,
+  button:hover { opacity: var(--opacity-hover); }
+}
 
 a,
 button { transition: opacity var(--duration-fast) var(--ease-default); }
@@ -306,7 +308,6 @@ main,
   background: var(--h2-surface);
 }
 
-.h2-shot:hover { opacity: 1; }
 
 .h2-shot img,
 .h2-shot video {
@@ -317,8 +318,12 @@ main,
   transition: transform var(--duration-slow) var(--ease-default);
 }
 
-.h2-shot:hover img,
-.h2-shot:hover video { transform: scale(1.02); }
+@media (hover: hover) and (pointer: fine) {
+  .h2-shot:hover { opacity: 1; }
+
+  .h2-shot:hover img,
+  .h2-shot:hover video { transform: scale(1.04); }
+}
 
 .h2-shot img.h2-shot__img--contain,
 .h2-shot video.h2-shot__img--contain {
@@ -345,7 +350,9 @@ main,
   white-space: nowrap;
 }
 
-.h2-inline-link:hover { opacity: var(--opacity-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .h2-inline-link:hover { opacity: var(--opacity-hover); }
+}
 
 .h2-about__text .h2-about__lead { margin-bottom: var(--space-8); }
 
