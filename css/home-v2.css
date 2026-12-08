@@ -204,6 +204,14 @@ main,
 
 .h2-list__item.is-active .h2-list__title { color: var(--h2-text); }
 
+.h2-list__name { display: flex; flex-direction: column; gap: 2px; }
+
+.h2-list__sub {
+  color: var(--h2-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
 .h2-num { color: inherit; font-variant-numeric: tabular-nums; }
 
 .h2-list__detail {
@@ -216,6 +224,8 @@ main,
 
 .h2-list__item.is-active .h2-list__detail { grid-template-rows: 1fr; }
 
+.h2-list__item.is-active .h2-list__title { padding-bottom: var(--space-8); }
+
 .h2-num { flex: 0 0 var(--h2-num-w); }
 
 .h2-list { --h2-num-w: 36px; }
@@ -223,7 +233,7 @@ main,
 .h2-list__detail > div { padding-left: calc(var(--h2-num-w) + var(--space-16)); }
 
 .h2-list__detail p {
-  margin-block: var(--space-8) 0;
+  margin-block: 0;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -502,9 +512,13 @@ main,
 
   .h2-shot__title { font-size: 18px; line-height: 1.35; }
 
-  .h2-shot__title .h2-num { margin-right: var(--space-8); }
+  .h2-shot__title .h2-list__sub { font-size: 15px; }
 
-  .h2-shot__desc { font-size: 16px; line-height: 1.45; }
+  .h2-shot__title { display: flex; flex-direction: column; gap: 2px; }
+
+  .h2-shot__title .h2-num { flex: none; }
+
+  .h2-shot__desc { font-size: 15px; line-height: 1.5; }
 
   .h2-shot__chips { margin: 0; }
 
