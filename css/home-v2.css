@@ -98,6 +98,17 @@ main,
 
 .h2-header__role { color: var(--h2-muted); font-size: var(--h2-role-size); white-space: nowrap; }
 
+.h2-logo {
+  display: inline-block;
+  width: calc(1.2em * 96 / 25);
+  height: 1.2em;
+  margin-left: 0.15em;
+  vertical-align: -0.48em;
+  background-color: currentColor;
+  -webkit-mask: url("../images/Amazon_Ads.svg") no-repeat center / contain;
+  mask: url("../images/Amazon_Ads.svg") no-repeat center / contain;
+}
+
 .h2-header__links {
   display: flex;
   align-items: center;
