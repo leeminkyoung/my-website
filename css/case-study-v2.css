@@ -295,8 +295,8 @@
 .cs2-split--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 
 .cs2-split--wider { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
-.cs2-pair { display: grid; grid-template-columns: 540fr 1138fr; column-gap: 3.4483%; align-items: start; }
-.cs2-pair > * { display: block; width: 100%; height: auto; }
+.cs2-media-pair { display: grid; grid-template-columns: minmax(0, 540fr) minmax(0, 1138fr); column-gap: 3.4483%; align-items: start; }
+.cs2-media-pair > * { display: block; width: 100%; height: auto; }
 .cs2-split--wide.cs2-split--wider.cs2-split--media-start { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 .cs2-split.cs2-split--full { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
 .cs2-split--full .cs2-split__media { order: 1; }
@@ -400,6 +400,36 @@
 .cs2-problems .cs2-h3 em { font-style: italic; }
 
 .cs2-problems .cs2-text p { font-size: var(--cs2-small); }
+
+.cs2-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--space-48);
+  row-gap: var(--space-48);
+}
+
+.cs2-section > .cs2-text + .cs2-pairs { margin-top: var(--space-24); }
+
+.cs2-pair { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-40); }
+
+.cs2-pair > :first-child { grid-row: 1; }
+
+.cs2-pair > :last-child { grid-row: 2; }
+
+.cs2-pair .cs2-h3 em { font-style: italic; }
+
+.cs2-pair .cs2-text { display: flex; flex-direction: column; gap: var(--space-16); }
+
+.cs2-pair .cs2-text p { font-size: var(--cs2-small); }
+
+@media (max-width: 799px) {
+  .cs2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs2-problems { grid-template-columns: 1fr; }
+  .cs2-pairs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--space-40); }
+  .cs2-pair { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-24); align-items: start; }
+  .cs2-pair > :first-child, .cs2-pair > :last-child { grid-row: 1; }
+}
 
 .cs2-results { display: grid; gap: var(--space-24); max-width: var(--cs2-measure); }
 
