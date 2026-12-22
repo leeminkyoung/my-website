@@ -518,7 +518,7 @@ main,
 
   .h2-shot__title .h2-list__sub { font-size: 15px; }
 
-  .h2-shot__title { display: flex; align-items: baseline; gap: var(--space-8); }
+  .h2-shot__title { display: flex; flex-direction: column; gap: 2px; }
 
   .h2-shot__title .h2-num { flex: none; }
 
